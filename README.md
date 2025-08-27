@@ -1,25 +1,23 @@
-# TÍTULO DO PROJETO
+# Coinly
 
-`CURSO`
+`ANÁLISE E DESENVOLVIMENTO DE SISTEMAS`
 
-`DISCIPLINA`
+`APLICAÇÕES DISTRIBUÍDAS`
 
-`SEMESTRE`
-
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+(Inserir introdução aqui)
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
-* Nome completo do aluno 5
-* Nome completo do aluno 6
+*André Samuel T Fernandes
+*Bruno Nogueira Martins Cardoso
+*Camilla Zatz Manzini
+*Giovanni Gonçalves Shintaku
+*Guilherme Patrick Santos Alves
+*Junio Flausino Rocha
 
 ## Orientador
 
-* Nome completo do professor 1
+Leonardo Vilela Cardoso
 
 ## Instruções de utilização
 
