@@ -8,12 +8,12 @@
 
 ## Integrantes
 
-*André Samuel T Fernandes
-*Bruno Nogueira Martins Cardoso
-*Camilla Zatz Manzini
-*Giovanni Gonçalves Shintaku
-*Guilherme Patrick Santos Alves
-*Junio Flausino Rocha
+* André Samuel T Fernandes
+* Bruno Nogueira Martins Cardoso
+* Camilla Zatz Manzini
+* Giovanni Gonçalves Shintaku
+* Guilherme Patrick Santos Alves
+* Junio Flausino Rocha
 
 ## Orientador
 
