@@ -42,16 +42,22 @@ Apresente aqui as histórias de usuário que são relevantes para o projeto de s
 
 ## Requisitos
 
-As tabelas que se seguem apresentam os requisitos funcionais e não funcionais que detalham o escopo do projeto. Para determinar a prioridade de requisitos, aplicar uma técnica de priorização de requisitos e detalhar como a técnica foi aplicada.
-
-<strong>Crie no mínimo 12 Requisitos funcionais, 6 não funcionais e 3 restrições</strong>
-<strong>Cada aluno será responsável pela execução completa (back, web e mobile) de pelo menos 2 requisitos que será acompanhado pelo professor</strong>
 ### Requisitos Funcionais
 
-|ID    | Descrição do Requisito  | Prioridade | Responsável |
-|------|-----------------------------------------|----|----|
-|RF-001| Permitir que o usuário cadastre tarefas | ALTA | Pedro |
-|RF-002| Emitir um relatório de tarefas no mês   | MÉDIA | João |
+| ID     | Descrição                                                                                                   | Prioridade |
+|--------|-------------------------------------------------------------------------------------------------------------|------------|
+| RF-01  | O sistema deve consumir periodicamente uma API pública                                                       | Alta       |
+| RF-02  | O sistema deve armazenar no banco (PostgreSQL) os dados coletados: preço, volume, market cap e data/hora da coleta. | Alta       |
+| RF-03  | O sistema deve manter registros históricos dos dados por moeda                                               | Alta       |
+| RF-04  | O sistema deve fornecer endpoints REST para consulta de informações: lista de moedas monitoradas e histórico de cada moeda monitorada. | Alta       |
+| RF-05  | O sistema deve permitir aplicar filtros por moeda e período                                                  | Alta       |
+| RF-06  | O sistema deve permitir ordenação por preço, volume ou market cap                                            | Alta       |
+| RF-07  | O sistema deve permitir exportar os dados filtrados em formato CSV                                           | Alta       |
+| RF-08  | O usuário deve poder baixar o arquivo diretamente pela interface frontend                                    | Alta       |
+| RF-09  | O sistema deve exibir gráficos de vela e tabelas de preços de criptomoedas                                   | Alta       |
+| RF-10  | O sistema deve exibir *loading states* durante a coleta de dados ou carregamento de gráficos                 | Alta       |
+| RF-11  | O sistema deve permitir ao usuário selecionar uma moeda e um período para análise                            | Alta       |
+| RF-12  | O sistema deve atualizar os dados automaticamente em intervalos configuráveis                                | Alta       |
 
 ### Requisitos não Funcionais
 
