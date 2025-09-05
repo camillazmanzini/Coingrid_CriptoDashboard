@@ -102,7 +102,7 @@ Enumere as restrições à sua solução. Lembre-se de que as restrições geral
 
 ## Diagrama de Casos de Uso
 
-<img width="658" height="549" alt="image" src="https://github.com/user-attachments/assets/d8dab9ac-2536-4ca2-a098-7c9eda2afaa2" />
+<img width="658" height="549" alt="image" src="https://github.com/user-attachments/assets/e651c512-d753-40f9-a99f-534ce28fc3af" />
 
 
 
