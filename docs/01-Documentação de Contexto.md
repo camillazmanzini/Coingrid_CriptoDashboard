@@ -20,7 +20,9 @@ O projeto é centrado em trazer um dashboard para Cripto moedas para mostrar inf
 
 ## Justificativa
 
-Muitas pessoas alegam ter interesse na área mas que não conseguem encontrar um local que as explique de forma prática e simples e sem um excesso de informações e gráficos complexos sobre movimentações e valor de mercado. Sob essa ótica, procurando assim trazer mais pessoas ao mercado digital de Cripto moedas criamos o Coinly para iluminar as pessoas muitas vezes evitam as Cripto moedas pela dificuldade de interpretação desses ativos e risco que eles representam.  
+O mercado de criptomoedas, apesar de promissor e cada vez mais presente no cotidiano de investidores, ainda é marcado pela complexidade e pela falta de informações acessíveis e confiáveis para diferentes perfis de usuários. Muitos interessados em adentrar esse universo enfrentam barreiras como excesso de dados técnicos, plataformas com interfaces pouco intuitivas e, em alguns casos, informações conflitantes que dificultam a tomada de decisão. Isso gera insegurança tanto para iniciantes, que buscam entender o básico do funcionamento das moedas digitais, quanto para investidores mais experientes, que necessitam de análises rápidas e objetivas para embasar suas estratégias.
+
+Nesse cenário, a criação de um dashboard de criptomoedas simples, acessível e focado em informações relevantes se justifica pela necessidade de descomplicar o acesso às informações sobre o mercado, permitindo que pessoas com diferentes níveis de conhecimento possam se beneficiar desse tipo de investimento.  
 
 ## Público-Alvo
 
