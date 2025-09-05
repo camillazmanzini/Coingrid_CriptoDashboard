@@ -102,8 +102,7 @@ Enumere as restrições à sua solução. Lembre-se de que as restrições geral
 
 ## Diagrama de Casos de Uso
 
-<img width="658" height="549" alt="image" src="https://github.com/user-attachments/assets/e651c512-d753-40f9-a99f-534ce28fc3af" />
-
+<img width="654" height="549" alt="image" src="https://github.com/user-attachments/assets/e25a10fc-5d86-4be2-985a-97d7f306578b" />
 
 
 # Gerenciamento de Projeto
