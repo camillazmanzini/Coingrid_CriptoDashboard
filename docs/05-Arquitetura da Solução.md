@@ -22,13 +22,13 @@ Essa modelagem traz os seguintes benefícios:
 - **Responsabilidade**: Consumir **CoinGecko API** periodicamente, normalizar e armazenar dados.  
 - **Entradas**: Endpoints da CoinGecko (preço, volume, market cap).  
 - **Saídas**: Dados gravados no MongoDB.  
-- **Tecnologias**: Node.js ou Python, HTTP Requests.  
+- **Tecnologias**: Node.js, C# ou Python, HTTP Requests.  
 
 ### CSV Export Service
 - **Responsabilidade**: Gerar arquivos CSV com dados filtrados sob demanda.  
 - **Entrada**: Requisição REST do frontend.  
 - **Saída**: CSV para download.  
-- **Tecnologias**: Node.js, Python, bibliotecas CSV.  
+- **Tecnologias**: Node.js, C#, Python, bibliotecas CSV.  
 - **Banco**: Consulta MongoDB compartilhado.  
 
 ### Database Service
