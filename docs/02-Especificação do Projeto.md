@@ -63,8 +63,12 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |ID     | Descrição do Requisito  |Prioridade |
 |-------|-------------------------|----|
-|RNF-001| O sistema deve ser responsivo para rodar em um dispositivos móvel | MÉDIA | 
-|RNF-002| Deve processar requisições do usuário em no máximo 3s |  BAIXA | 
+|RNF-01| O sistema deve ser multiplataforma, funcionando em dispositivos móveis (Android e iOS) e também na versão web. | Alta | 
+|RNF-02| O sistema deve utilizar um banco de dados não relacional. |  Alta | 
+|RNF-03| O sistema deve possuir responsividade na interface, adaptando-se automaticamente a diferentes tamanhos de tela (celulares, tablets, desktops). |  Alta |
+|RNF-04| O sistema deve garantir alta disponibilidade, permitindo que os usuários acessem os dados 24/7, salvo períodos programados de manutenção. |  Média |
+|RNF-05| O sistema deve apresentar uma interface intuitiva e minimalista, priorizando usabilidade e clareza das informações. |  Alta |
+|RNF-06| O sistema deve suportar atualizações automáticas periódicas dos dados sem intervenção manual do usuário. |  Média |
 
 Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
 
