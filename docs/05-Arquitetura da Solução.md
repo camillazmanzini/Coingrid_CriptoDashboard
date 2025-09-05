@@ -12,8 +12,8 @@ Essa modelagem traz os seguintes benefícios:
 
 ## Diagrama de Contêineres (UML)
 - **Frontend** → Interage apenas com os microserviços REST.  
-- **Data Ingest Service** → Consome CoinGecko, grava dados no PostgreSQL.  
-- **CSV Export Service** → Consulta PostgreSQL para gerar CSV.  
+- **Data Ingest Service** → Consome CoinGecko, grava dados no MongoDB.  
+- **CSV Export Service** → Consulta MongoDB para gerar CSV.  
 - **PostgreSQL** → Banco compartilhado entre os serviços, nunca acessado diretamente pelo frontend.  
 
 ## Componentes / Microsserviços
@@ -21,7 +21,7 @@ Essa modelagem traz os seguintes benefícios:
 ### Data Ingest Service
 - **Responsabilidade**: Consumir **CoinGecko API** periodicamente, normalizar e armazenar dados.  
 - **Entradas**: Endpoints da CoinGecko (preço, volume, market cap).  
-- **Saídas**: Dados gravados no PostgreSQL.  
+- **Saídas**: Dados gravados no MongoDB.  
 - **Tecnologias**: Node.js ou Python, HTTP Requests.  
 
 ### CSV Export Service
@@ -29,7 +29,7 @@ Essa modelagem traz os seguintes benefícios:
 - **Entrada**: Requisição REST do frontend.  
 - **Saída**: CSV para download.  
 - **Tecnologias**: Node.js, Python, bibliotecas CSV.  
-- **Banco**: Consulta PostgreSQL compartilhado.  
+- **Banco**: Consulta MongoDB compartilhado.  
 
 ### Database Service
 - **Responsabilidade**: Armazenar histórico de preços e informações de moedas.  
@@ -43,7 +43,9 @@ Essa modelagem traz os seguintes benefícios:
 1. Usuário seleciona moeda/período.  
 2. Frontend envia requisição REST ao **Data Ingest Service** ou **CSV Export Service**.  
 3. O sistema retorna dados ou gera download do **CSV**.  
-4. O frontend exibe gráficos/tabelas com **loading states**.  
+4. O frontend exibe gráficos/tabelas com **loading states**.
+
+Em geral: Seleção → Visualização → Exportação. O processo pode ser modelado em BPMN e o Wireframe da tela deve conter a área de controles, visualização e ação.
 
 ---
 
