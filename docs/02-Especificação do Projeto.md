@@ -6,14 +6,173 @@ Definição do problema e ideia de solução a partir da perspectiva do usuário
 
 Apresente uma visão geral do que será abordado nesta parte do documento, enumerando as técnicas e/ou ferramentas utilizadas para realizar a especificações do projeto
 
-## Personas
 
-|Nome| Dados |Contexto|
-|----|------|---------|
-|1-André | 18 anos, classe média|  Estuda Engenharia e mora na grande São Paulo. Ele quer começar a investir em Cripto-moedas mas devido a sua rotina corrida ele não consegue estudar esse mercado então ele precisa de algo objetivo, simples e rápido de entender  |
-|2-Amanda| 28 anos, classe alta |  Atua como gerente de estratégias de negócio para uma startup em Belo Horizonte. Ela já sabe do potencial do mercado de cripto moedas e já tem uma carteira de investimentos há um tempo, porém acha um mercado muito volátil e arriscado então ela quer saber como esses ativos tem se comportado com o tempo para organizar melhor sua estratégia de investimentos. |
-|3-Eva|35 anos, classe média|Atua na bolsa de valores integralmente do conforto de sua casa. Ela já sabe em que e no que investir mas sofre com o excesso de informações que muitas vezes mais atrapalham do que ajudam seu julgamento, ela precisa de uma interface amigável que à ajude a pensar melhor.
-||| 
+## Persona 1
+
+<table>
+  <tr>
+    <td colspan="2" style="background:#222;color:#fff;font-weight:bold;">
+      Perfil 1: André
+    </td>
+  </tr>
+  <tr>
+    <td style="vertical-align:top; width:320px;">
+      <ul>
+        <li><strong>Idade:</strong> 18 anos</li>
+        <li><strong>Profissão:</strong> Estagiário</li>
+        <li><strong>Formação:</strong> Estudante do curso de Engenharias</li>
+      </ul>
+      <img src="https://github.com/GiovanniShintaku/imageDump/blob/main/image.png" alt="André" width="300"/>
+    </td>
+    <td style="vertical-align:top;">
+      <strong>Descrição</strong><br>
+      André é estudante de Engenharia, é da classe média e mora na grande São Paulo. Ele acorda cedo todo dia para ir para a faculdade e da faculdade para o seu estágio, ele estuda engenharias mas sempre se interessou por Economia e finanças.
+      <br><br>
+      <strong>Necessidades</strong>
+      <ul>
+        <li> Acessar informações simples e coesas </li>
+        <li> Ter acesso às informações sem complicações de maneira que sempre estejam disponíveis as informações dos ativos. </li>
+      </ul>
+      <strong>Perspectivas</strong><br>
+      <strong>Angústias:</strong>
+      <br>
+      André por conta de sua rotina corrida não tem tempo de se dedicar a aprender sobre o mercado de Cripto moedas e por isso teme perder oportunidades.
+      <br><br>
+      <strong>Frustrações:</strong>
+      <br>
+      André se frustra com a complexidade do mercado de Cripto moedas e como essa barreira está entre ele e uma boa fonte de renda extra.
+      <br><br>
+      <strong>Expectativas:</strong>
+      <br>
+      André deseja um jeito que seja simples, objetivo e fácil de entender as Cripto moedas
+    </td>
+  </tr>
+</table>
+
+## Persona 2
+<table>
+  <tr>
+    <td colspan="2" style="background:#222;color:#fff;font-weight:bold;">
+      Perfil 2: Amanda 
+    </td>
+  </tr>
+  <tr>
+    <td style="vertical-align:top; width:320px;">
+      <ul>
+        <li><strong>Idade:</strong> 28 anos</li>
+        <li><strong>Profissão:</strong> Gerente de estratégias de negócio </li>
+        <li><strong>Formação:</strong> Formada em administração </li>
+      </ul>
+      <img src="https://github.com/GiovanniShintaku/imageDump/blob/main/pers2.jfif" alt="Amanda" width="300"/>
+    </td>
+    <td style="vertical-align:top;">
+      <strong>Descrição</strong><br>
+      Amanda atua como gerente de estratégias de negócio para uma startup em Belo Horizonte. Ela já sabe do potencial do mercado de cripto moedas e já tem uma carteira de investimentos há um tempo, seus hobbies são nadar e jogar golfe e por isso ela tem bastante tempo para estudar.
+      <br><br>
+      <strong>Necessidades</strong>
+      <ul>
+        <li> Acessar ao histórico de comportamento dos ativos </li>
+        <li> Ser capaz de interpretar rapidamente dados na timeline dos ativos </li>
+      </ul>
+      <strong>Perspectivas</strong><br>
+      <strong>Angústias:</strong>
+      <br>
+      Amanda acha o mercado das Cripto moedas muito volátil e arriscado por causa da imprevisibilidade.
+      <br><br>
+      <strong>Frustrações:</strong>
+      <br>
+      Amanda se frustra com a falta de transparência que esse mercado possui que dificulta acesso à informações essênciais para uma boa análise 
+      <br><br>
+      <strong>Expectativas:</strong>
+      <br>
+      Amanda deseja um histórico/timeline do comportamento das cripto moedas por ela escolhidas.
+    </td>
+  </tr>
+</table>
+
+## Persona 3
+<table>
+  <tr>
+    <td colspan="2" style="background:#222;color:#fff;font-weight:bold;">
+      Perfil 3: Eva 
+    </td>
+  </tr>
+  <tr>
+    <td style="vertical-align:top; width:320px;">
+      <ul>
+        <li><strong>Idade:</strong> 35 anos</li>
+        <li><strong>Profissão:</strong> Desempregada - autônoma </li>
+        <li><strong>Formação:</strong> Formada em Economia </li>
+      </ul>
+      <img src="https://github.com/GiovanniShintaku/imageDump/blob/main/pers3.jpg" alt="eva" width="300"/>
+    </td>
+    <td style="vertical-align:top;">
+      <strong>Descrição</strong><br>
+      Eva é de classe alta, atua na bolsa de valores integralmente do conforto de sua casa e faz disso sua renda principal. Ela já sabe em que e no que investir, possui TDAH e tem a visão um pouco mais fraca, seus hobbies são fotografia, equitação, e paraquedismo.
+      <br><br>
+      <strong>Necessidades</strong>
+      <ul>
+        <li> Acesso à uma interface user-friendly </li>
+        <li> Interpretar facilmente informações referentes às Cripto moedas </li>
+      </ul>
+      <strong>Perspectivas</strong><br>
+      <strong>Angústias:</strong>
+      <br>
+      Eva já possui Cripto moedas mas sabe que o mercado é complexo e teme ter problemas em acompanha-lo.
+      <br><br>
+      <strong>Frustrações:</strong>
+      <br>
+      Eva se frustra com o escesso de informações que muitas só servem para atrapalhar ou que muitas vezes estão de "enfeite" sem propósito. 
+      <br><br>
+      <strong>Expectativas:</strong>
+      <br>
+      Eva deseja uma interface estéticamente agradável e minimalista para trabalhar eficientemente.
+    </td>
+  </tr>
+</table>
+
+## Persona 4
+<table>
+  <tr>
+    <td colspan="2" style="background:#222;color:#fff;font-weight:bold;">
+      Perfil 4: Henrique  
+    </td>
+  </tr>
+  <tr>
+    <td style="vertical-align:top; width:320px;">
+      <ul>
+        <li><strong>Idade:</strong> 40 anos</li>
+        <li><strong>Profissão:</strong> Consultor financeiro de uma grande empresa </li>
+        <li><strong>Formação:</strong> Formado em Economia, Contabilidade e matemática </li>
+      </ul>
+      <img src="https://github.com/GiovanniShintaku/imageDump/blob/main/pers4.jpg" alt="henrique" width="300"/>
+    </td>
+    <td style="vertical-align:top;">
+      <strong>Descrição</strong><br>
+      Henrique atua como consultor financeiro para uma grande empresa no Rio de janeiro. Em sua profissão ele aconselha veêntemente a obtenção de ativos em forma de Cripto moedas para seus clientes, ele é uma pessoa séria e faz tudo da maneira mais correta possível.
+      <br><br>
+      <strong>Necessidades</strong>
+      <ul>
+        <li> Acessar ativos por meio de um filtro de pesquisa </li>
+        <li> Acessar ativos ordenados por preço, volume ou market cap. </li>
+        <li> Vaixar e exportar dados filtrados (por moeda e período) em formato CSV diretamente pela interface. </li>
+      </ul>
+      <strong>Perspectivas</strong><br>
+      <strong>Angústias:</strong>
+      <br>
+      Henrique teme que além de ninguém o ajudar em seu trabalho ainda o atrapalhem não disponibilizando jeitos fáceis de realizar seu trabalho.
+      <br><br>
+      <strong>Frustrações:</strong>
+      <br>
+      Henrique não gosta do quanto é difícil achar o ativo certo e salvar as informações referentes a ele. 
+      <br><br>
+      <strong>Expectativas:</strong>
+      <br>
+      Henrique demanda um jeito de filtrar, ordenar e salvar ativos para o uso de suas informações.
+    </td>
+  </tr>
+</table>
+
 
 > **Links Úteis**:
 > - [Rock Content](https://rockcontent.com/blog/personas/)
@@ -29,9 +188,10 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
-|1-André  | Informações coesas e objetivas | Para que não se perca muito tempo tentando entender um monte de gráficos |
-|2-amanda | Histórico/timeline dos ativos  | Permitir melhor aproveitamento de oportunidades |
-|3-Eva    | Interface simples e estéticamente agradável | Valorização dos elementos essenciais e eliminar distrações |
+|1-André   | Informações coesas e objetivas | Para que não se perca muito tempo tentando entender um monte de gráficos |
+|2-amanda  | Histórico/timeline dos ativos  | Permitir melhor aproveitamento de oportunidades |
+|3-Eva     | Interface simples e estéticamente agradável | Valorização dos elementos essenciais e eliminar distrações |
+|4-Henrique| Filtro com ordenação e exportação de dados | Eficiência e conveniência |
 
 > **Links Úteis**:
 > - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
