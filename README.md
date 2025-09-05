@@ -4,7 +4,7 @@
 
 `APLICAÇÕES DISTRIBUÍDAS`
 
-(Inserir introdução aqui)
+O projeto é centrado em trazer um dashboard que exiba informações simplificadas e diretas do mercado de Criptomoedas, assim descomplicando o acesso das pessoas à esse nicho.  
 
 ## Integrantes
 
