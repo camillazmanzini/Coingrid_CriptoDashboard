@@ -42,22 +42,22 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 ## Requisitos
 
-### Requisitos Funcionais
+### 1. Requisitos Funcionais (RF)
 
-| ID     | Descrição                                                                                                   | Prioridade |
-|--------|-------------------------------------------------------------------------------------------------------------|------------|
-| RF-01  | O sistema deve consumir periodicamente uma API pública                                                       | Alta       |
-| RF-02  | O sistema deve armazenar no banco (PostgreSQL) os dados coletados: preço, volume, market cap e data/hora da coleta. | Alta       |
-| RF-03  | O sistema deve manter registros históricos dos dados por moeda                                               | Alta       |
-| RF-04  | O sistema deve fornecer endpoints REST para consulta de informações: lista de moedas monitoradas e histórico de cada moeda monitorada. | Alta       |
-| RF-05  | O sistema deve permitir aplicar filtros por moeda e período                                                  | Alta       |
-| RF-06  | O sistema deve permitir ordenação por preço, volume ou market cap                                            | Alta       |
-| RF-07  | O sistema deve permitir exportar os dados filtrados em formato CSV                                           | Alta       |
-| RF-08  | O usuário deve poder baixar o arquivo diretamente pela interface frontend                                    | Alta       |
-| RF-09  | O sistema deve exibir gráficos de vela e tabelas de preços de criptomoedas                                   | Alta       |
-| RF-10  | O sistema deve exibir *loading states* durante a coleta de dados ou carregamento de gráficos                 | Alta       |
-| RF-11  | O sistema deve permitir ao usuário selecionar uma moeda e um período para análise                            | Alta       |
-| RF-12  | O sistema deve atualizar os dados automaticamente em intervalos configuráveis                                | Alta       |
+| ID    | Descrição                                                                                                                              | Prioridade |
+| :---- | :------------------------------------------------------------------------------------------------------------------------------------- | :--------- |
+| RF-01 | O sistema deve consumir periodicamente uma API pública.                                                                                | Alta       |
+| RF-02 | O sistema deve armazenar em um banco de dados NoSQL os dados coletados: preço, volume, market cap e data/hora da coleta.                  | Alta       |
+| RF-03 | O sistema deve manter registros históricos dos dados por moeda.                                                                        | Alta       |
+| RF-04 | O sistema deve fornecer endpoints REST para consulta de informações: lista de moedas monitoradas e histórico de cada moeda monitorada. | Alta       |
+| RF-05 | O sistema deve permitir aplicar filtros por moeda e período.                                                                           | Alta       |
+| RF-06 | O sistema deve permitir ordenação por preço, volume ou market cap.                                                                     | Alta       |
+| RF-07 | O sistema deve permitir que o usuário exporte e baixe os dados filtrados (por moeda e período) em formato CSV diretamente pela interface.  | Alta       |
+| RF-08 | O sistema deve exibir um painel com dados resumidos para o período selecionado, incluindo preço máximo, preço mínimo e variação percentual (%). | Alta       |
+| RF-09 | O sistema deve exibir gráficos de vela e tabelas de preços de criptomoedas.                                                            | Alta       |
+| RF-10 | O sistema deve exibir loading states durante a coleta de dados ou carregamento de gráficos.                                            | Alta       |
+| RF-11 | O sistema deve permitir ao usuário selecionar uma moeda e um período para análise.                                                     | Alta       |
+| RF-12 | O sistema deve atualizar os dados automaticamente em intervalos configuráveis.                                                         | Alta       |
 
 ### Requisitos não Funcionais
 
