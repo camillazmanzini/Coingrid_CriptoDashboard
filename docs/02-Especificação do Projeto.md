@@ -297,5 +297,5 @@ O processo de determinar o orçamento do projeto é uma tarefa que depende, alé
 
 <img width="635" height="192" alt="image" src="https://github.com/user-attachments/assets/59cb163b-b2c5-4d0d-afba-77c62d28a4bc" />
 
-*Cálculos realizados considerando 1000 horas de desenvolvimento, ou 6 meses de projeto - aproximadamente./n
+*Cálculos realizados considerando 1000 horas de desenvolvimento, ou 6 meses de projeto - aproximadamente.</li>
 **Cálculos realizados para os 6 primeiros meses de produção, tendo em vista que os valores mensais e anuais de servidores, Google Play Store e Apple Store continuarão a serem cobrados.
