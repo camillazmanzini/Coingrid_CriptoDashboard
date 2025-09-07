@@ -264,6 +264,12 @@ Enumere as restrições à sua solução. Lembre-se de que as restrições geral
 
 <img width="654" height="549" alt="image" src="https://github.com/user-attachments/assets/e25a10fc-5d86-4be2-985a-97d7f306578b" />
 
+## Matriz de Rastreabilidade
+
+A matriz de rastreabilidade é uma ferramenta que relaciona os requisitos de um sistema com os elementos do projeto ou funcionalidades que os implementam, permitindo acompanhar se todos os requisitos foram contemplados, identificar impactos de mudanças e facilitar a verificação e validação do software.
+
+<img width="1093" height="598" alt="image" src="https://github.com/user-attachments/assets/5bfec2ba-96db-4982-84a4-b54e3ce78d20" />
+
 
 # Gerenciamento de Projeto
 
