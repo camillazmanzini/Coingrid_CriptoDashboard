@@ -16,7 +16,7 @@ Nesse momento, o grupo pode optar por fazer uso  de ferramentas como Design Thin
 
 ## Objetivos
 
-O projeto é centrado em trazer um dashboard para Cripto moedas para mostrar informações simples e diretas do mercado de Criptomoedas, assim descomplicando o acesso das pessoas à esse nicho.  
+O objetivo deste projeto é desenvolver um dashboard de criptomoedas que apresente informações de forma simples, acessível e confiável, permitindo que usuários de diferentes perfis – desde iniciantes até investidores mais experientes – possam acompanhar o mercado de ativos digitais com clareza e segurança. A proposta é reduzir a complexidade normalmente encontrada nas plataformas tradicionais, oferecendo dados relevantes, visualmente organizados e de fácil interpretação, de modo a apoiar a tomada de decisões e incentivar a inclusão de novos participantes nesse ecossistema financeiro em expansão.
 
 ## Justificativa
 
