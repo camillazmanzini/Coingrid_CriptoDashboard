@@ -8,7 +8,7 @@ Essa modelagem traz os seguintes benefícios:
 - Manutenção simplificada  
 - Resiliência a falhas em serviços isolados  
 
-![Diagrama da Arquitetura Distribuída Microserviços](img/diagrama_arquitetura.png)
+![Diagrama da Arquitetura Distribuída Microserviços](https://github.com/GiovanniShintaku/imageDump/blob/main/arquiteturaSolucao.png)
 
 ## Diagrama de Contêineres (UML)
 - **Frontend** → Interage apenas com os microserviços REST.  
