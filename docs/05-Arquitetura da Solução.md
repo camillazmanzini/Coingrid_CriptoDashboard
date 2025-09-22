@@ -8,46 +8,8 @@ Essa modelagem traz os seguintes benefícios:
 - Manutenção simplificada  
 - Resiliência a falhas em serviços isolados  
 
-![Diagrama da Arquitetura Distribuída Microserviços](https://github.com/GiovanniShintaku/imageDump/blob/main/arquiteturaSolucao.png)
+![Diagrama da Arquitetura Distribuída Microserviços](docs/img/diagrama_arquitetura.png)
 
-## Diagrama de Contêineres (UML)
-- **Frontend** → Interage apenas com os microserviços REST.  
-- **Data Ingest Service** → Consome CoinGecko, grava dados no MongoDB.  
-- **CSV Export Service** → Consulta MongoDB para gerar CSV.  
-- **PostgreSQL** → Banco compartilhado entre os serviços, nunca acessado diretamente pelo frontend.  
-
-## Componentes / Microsserviços
-
-### Data Ingest Service
-- **Responsabilidade**: Consumir **CoinGecko API** periodicamente, normalizar e armazenar dados.  
-- **Entradas**: Endpoints da CoinGecko (preço, volume, market cap).  
-- **Saídas**: Dados gravados no MongoDB.  
-- **Tecnologias**: Node.js, C# ou Python, HTTP Requests.  
-
-### CSV Export Service
-- **Responsabilidade**: Gerar arquivos CSV com dados filtrados sob demanda.  
-- **Entrada**: Requisição REST do frontend.  
-- **Saída**: CSV para download.  
-- **Tecnologias**: Node.js, C#, Python, bibliotecas CSV.  
-- **Banco**: Consulta MongoDB compartilhado.  
-
-### Database Service
-- **Responsabilidade**: Armazenar histórico de preços e informações de moedas.  
-- **Acesso**: Apenas Data Ingest Service e CSV Export Service.  
-
-###Frontend
-- **Responsabilidade**: Interface responsiva, exibição de gráficos/tabelas e loading states.  
-- **Tecnologias**: React, Tailwind CSS, Chart.js/D3.js.  
-
-## Fluxo do Usuário
-1. Usuário seleciona moeda/período.  
-2. Frontend envia requisição REST ao **Data Ingest Service** ou **CSV Export Service**.  
-3. O sistema retorna dados ou gera download do **CSV**.  
-4. O frontend exibe gráficos/tabelas com **loading states**.
-
-Em geral: Seleção → Visualização → Exportação. O processo pode ser modelado em BPMN e o Wireframe da tela deve conter a área de controles, visualização e ação.
-
----
 
 ## Diagrama de Classes
 
