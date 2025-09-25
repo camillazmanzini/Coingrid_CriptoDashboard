@@ -8,7 +8,7 @@ Essa modelagem traz os seguintes benefícios:
 - Manutenção simplificada  
 - Resiliência a falhas em serviços isolados  
 
-![Diagrama da Arquitetura Distribuída Microserviços](docs/img/diagrama_arquitetura.png)
+![Diagrama da Arquitetura Distribuída Microserviços](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1/blob/main/docs/img/diagrama_arquitetura.png)
 
 
 ## Diagrama de Classes
