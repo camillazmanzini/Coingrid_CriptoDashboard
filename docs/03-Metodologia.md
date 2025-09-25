@@ -50,7 +50,7 @@ Exemplificação: A equipe utiliza metodologias ágeis, tendo escolhido o Scrum 
 - Product Owner: Camilla M.;
 - Scrum Master: Giovanni S.;
 - Equipe de Desenvolvimento: Camilla M., André F., Giovanni S., Brunno N., Guilherme, Junio;
-- Project manager: Camilla M., Giovanni S.;
+- Project manager: Camilla M., Giovanni S., Leoneardo V.;
 - Quality Assurance: Camilla M., André F., Giovanni S., Brunno N., Guilherme, Junio;
 
 ### Processo
