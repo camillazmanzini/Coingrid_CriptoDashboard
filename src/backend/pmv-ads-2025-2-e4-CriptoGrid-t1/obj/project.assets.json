@@ -1041,11 +1041,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\T-Gamer\\source\\repos\\CriptoGrid\\pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj",
+      "projectUniqueName": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj",
       "projectName": "pmv-ads-2025-2-e4-CriptoGrid-t1",
-      "projectPath": "C:\\Users\\T-Gamer\\source\\repos\\CriptoGrid\\pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj",
+      "projectPath": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj",
       "packagesPath": "C:\\Users\\T-Gamer\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\T-Gamer\\source\\repos\\CriptoGrid\\pmv-ads-2025-2-e4-CriptoGrid-t1\\obj\\",
+      "outputPath": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

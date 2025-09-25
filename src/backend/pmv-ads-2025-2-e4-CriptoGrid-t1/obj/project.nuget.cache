@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "p4515wCpjmM=",
+  "dgSpecHash": "oCMJup259Sc=",
   "success": true,
-  "projectFilePath": "C:\\Users\\T-Gamer\\source\\repos\\CriptoGrid\\pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj",
+  "projectFilePath": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\T-Gamer\\.nuget\\packages\\dnsclient\\1.6.1\\dnsclient.1.6.1.nupkg.sha512",
     "C:\\Users\\T-Gamer\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
