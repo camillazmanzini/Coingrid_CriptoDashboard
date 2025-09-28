@@ -234,8 +234,6 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 |RNF-05| O sistema deve apresentar uma interface intuitiva e minimalista, priorizando usabilidade e clareza das informações. |  Alta |
 |RNF-06| O sistema deve suportar atualizações automáticas periódicas dos dados sem intervenção manual do usuário. |  Média |
 
-Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
-
 - [Requisitos Funcionais
  (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
  correspondem a uma funcionalidade que deve estar presente na
@@ -281,9 +279,13 @@ De acordo com o PMBoK v6 as dez áreas que constituem os pilares para gerenciar 
 
 ## Gerenciamento de Tempo
 
-Com diagramas bem organizados que permitem gerenciar o tempo nos projetos, o gerente de projetos agenda e coordena tarefas dentro de um projeto para estimar o tempo necessário de conclusão.
-
-![Diagrama de rede simplificado notação francesa (método francês)](img/02-diagrama-rede-simplificado.png)
+| Etapa | Duração | Descrição | 
+| ----- | ------- | --------- |
+| Etapa 1| 01/08 a 07/09| Concepção, Proposta de Solução e Início da Elaboração do Projeto da Solução |
+| Etapa 2| 08/09 a 05/10| Desenvolvimento do Back-end: Web API |
+| Etapa 3| 06/10 a 26/10| Desenvolvimento do Front-end: Web |
+| Etapa 4| 27/10 a 16/11| Desenvolvimento do Front-end: Mobile |
+| Etapa 5| 17/11 a 07/12| Diagnóstico, entrega da solução e apresentação |
 
 O gráfico de Gantt ou diagrama de Gantt também é uma ferramenta visual utilizada para controlar e gerenciar o cronograma de atividades de um projeto. Com ele, é possível listar tudo que precisa ser feito para colocar o projeto em prática, dividir em atividades e estimar o tempo necessário para executá-las.
 
