@@ -4,9 +4,8 @@
     {
         public string ConnectionString { get; set; } = null!;
         public string DataBaseName { get; set; } = null!;
-        public string DailyHistoricalDataCollectionName { get; set; } = null!;
-        public string CategoriesDataCollectionName { get; set; } = null!;
-        public string MarketDataLiveCollectionName { get; set; } = null!;
-        public string CoinsCollectionName { get; set; } = null!;
+        public string CoinDataCollectionName { get; set; } = null!;
+        public string UserAuthDataCollectionName { get; set; } = null!;
+        public string UserCoinsDataCollectionName { get; set; } = null!;
     }
 }

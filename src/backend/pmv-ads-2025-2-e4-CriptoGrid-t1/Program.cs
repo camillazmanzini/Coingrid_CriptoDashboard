@@ -1,5 +1,6 @@
 
 using pmv_ads_2025_2_e4_CriptoGrid_t1.Models;
+using pmv_ads_2025_2_e4_CriptoGrid_t1.Services;
 
 namespace pmv_ads_2025_2_e4_CriptoGrid_t1
 {
@@ -11,6 +12,8 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
 
             builder.Services.Configure<CriptoGridDatabaseSettings>(
                 builder.Configuration.GetSection("CriptoGridDatabase"));
+
+            builder.Services.AddSingleton<LoginService>();
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

@@ -1,0 +1,168 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|c:\\users\\t-gamer\\documents\\github\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-criptogrid-t1\\controllers\\userauthcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|solutionrelative:pmv-ads-2025-2-e4-criptogrid-t1\\controllers\\userauthcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|c:\\users\\t-gamer\\documents\\github\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-criptogrid-t1\\services\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|solutionrelative:pmv-ads-2025-2-e4-criptogrid-t1\\services\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|c:\\users\\t-gamer\\documents\\github\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-criptogrid-t1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|solutionrelative:pmv-ads-2025-2-e4-criptogrid-t1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|c:\\users\\t-gamer\\documents\\github\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-criptogrid-t1\\models\\userauthdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|solutionrelative:pmv-ads-2025-2-e4-criptogrid-t1\\models\\userauthdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|c:\\users\\t-gamer\\documents\\github\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-criptogrid-t1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|solutionrelative:pmv-ads-2025-2-e4-criptogrid-t1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|c:\\users\\t-gamer\\documents\\github\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-criptogrid-t1\\models\\criptogriddatabasesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|solutionrelative:pmv-ads-2025-2-e4-criptogrid-t1\\models\\criptogriddatabasesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|c:\\users\\t-gamer\\documents\\github\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-criptogrid-t1\\models\\usercoinsdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|solutionrelative:pmv-ads-2025-2-e4-criptogrid-t1\\models\\usercoinsdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|c:\\users\\t-gamer\\documents\\github\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-criptogrid-t1\\models\\coindata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F867824-1A46-41D0-90D0-351BFF15CF4B}|pmv-ads-2025-2-e4-CriptoGrid-t1\\pmv-ads-2025-2-e4-CriptoGrid-t1.csproj|solutionrelative:pmv-ads-2025-2-e4-criptogrid-t1\\models\\coindata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UserAuthController.cs",
+              "DocumentMoniker": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Controllers\\UserAuthController.cs",
+              "RelativeDocumentMoniker": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Controllers\\UserAuthController.cs",
+              "ToolTip": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Controllers\\UserAuthController.cs",
+              "RelativeToolTip": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Controllers\\UserAuthController.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAowBkAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-26T19:31:02.013Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LoginService.cs",
+              "DocumentMoniker": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Services\\LoginService.cs",
+              "RelativeDocumentMoniker": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Services\\LoginService.cs",
+              "ToolTip": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Services\\LoginService.cs",
+              "RelativeToolTip": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Services\\LoginService.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABkAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T20:41:55.142Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CoinData.cs",
+              "DocumentMoniker": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\CoinData.cs",
+              "RelativeDocumentMoniker": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\CoinData.cs",
+              "ToolTip": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\CoinData.cs",
+              "RelativeToolTip": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\CoinData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T23:24:57.273Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UserCoinsData.cs",
+              "DocumentMoniker": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\UserCoinsData.cs",
+              "RelativeDocumentMoniker": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\UserCoinsData.cs",
+              "ToolTip": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\UserCoinsData.cs",
+              "RelativeToolTip": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\UserCoinsData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T23:24:01.755Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserAuthData.cs",
+              "DocumentMoniker": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\UserAuthData.cs",
+              "RelativeDocumentMoniker": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\UserAuthData.cs",
+              "ToolTip": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\UserAuthData.cs",
+              "RelativeToolTip": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\UserAuthData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T23:21:14.309Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CriptoGridDatabaseSettings.cs",
+              "DocumentMoniker": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\CriptoGridDatabaseSettings.cs",
+              "RelativeDocumentMoniker": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\CriptoGridDatabaseSettings.cs",
+              "ToolTip": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\CriptoGridDatabaseSettings.cs",
+              "RelativeToolTip": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Models\\CriptoGridDatabaseSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T20:34:43.839Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\appsettings.json",
+              "RelativeDocumentMoniker": "pmv-ads-2025-2-e4-CriptoGrid-t1\\appsettings.json",
+              "ToolTip": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\appsettings.json",
+              "RelativeToolTip": "pmv-ads-2025-2-e4-CriptoGrid-t1\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-25T19:31:04.225Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Program.cs",
+              "RelativeDocumentMoniker": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Program.cs",
+              "ToolTip": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\pmv-ads-2025-2-e4-CriptoGrid-t1\\Program.cs",
+              "RelativeToolTip": "pmv-ads-2025-2-e4-CriptoGrid-t1\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T19:40:20.705Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
