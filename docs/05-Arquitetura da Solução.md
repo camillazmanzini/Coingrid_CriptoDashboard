@@ -149,15 +149,15 @@ Entregar um arquivo banco.sql contendo os scripts de criação das tabelas do ba
 
 Para implementação da solução, uma arquitetura de microsserviços foi adotada, utilizando ferramentas já conhecidas no mercado. As tecnologias cobrem desde o desenvolvimento das interfaces de usuário (front-end) e a lógica de negócio (back-end/APIS) até o gerenciamento dos dados.
 
-# Linguagens e frameworks de desenvolvimento
+### Linguagens e frameworks de desenvolvimento
 
 <img width="727" height="332" alt="image" src="https://github.com/user-attachments/assets/24500626-e20d-484c-b471-3585e11de49e" />
 
-# Banco de dados
+### Banco de dados
 
 <img width="840" height="114" alt="image" src="https://github.com/user-attachments/assets/a4d631db-bc07-470b-9aee-eb24a583c4a5" />
 
-# Ferramentas e outras tecnologias
+### Ferramentas e outras tecnologias
 
 <img width="836" height="116" alt="image" src="https://github.com/user-attachments/assets/314c1f46-2588-4f36-9220-1c90c313df79" />
 
@@ -165,7 +165,7 @@ Para implementação da solução, uma arquitetura de microsserviços foi adotad
 
 A figura localizada no início da parte 5 da documentação, no campo "Visão Geral", ilustra a arquitetura geral do sistema e o fluxo de interação, demonstrando como as tecnologias estão interligadas para servir ao usuário.
 
-# Explicação do Fluxo de Interação
+### Explicação do Fluxo de Interação
 O sistema é construído em torno de uma API central que atua como o ponto de entrada para todas as interações do usuário, sejam elas originadas de um dispositivo Mobile ou do Frontend Web (ambos desenvolvidos com React e Chart.js).
 
 1. Interação do Usuário: O usuário inicia a interação a partir do aplicativo Mobile ou da página Web.
