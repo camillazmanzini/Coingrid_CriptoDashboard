@@ -1,0 +1,6 @@
+################################################################################
+# Arquivos do Visual Studio (Ignorar Cache e Configurações de Usuário)
+################################################################################
+.vs/
+# Os arquivos .vsidx são especificamente o que deu erro
+*.vsidx

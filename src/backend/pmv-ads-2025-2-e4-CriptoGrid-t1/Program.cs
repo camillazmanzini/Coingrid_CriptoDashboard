@@ -1,5 +1,7 @@
-
 using pmv_ads_2025_2_e4_CriptoGrid_t1.Models;
+using pmv_ads_2025_2_e4_CriptoGrid_t1.Services;
+using MongoDB.Driver; 
+using Microsoft.Extensions.Options;
 
 namespace pmv_ads_2025_2_e4_CriptoGrid_t1
 {
@@ -12,14 +14,32 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
             builder.Services.Configure<CriptoGridDatabaseSettings>(
                 builder.Configuration.GetSection("CriptoGridDatabase"));
 
+            builder.Services.AddSingleton<IMongoClient>(s =>
+                new MongoClient(builder.Configuration.GetValue<string>("CriptoGridDatabase:ConnectionString")));
+
+            builder.Services.AddSingleton<IMongoDatabase>(s =>
+            {
+                var client = s.GetRequiredService<IMongoClient>();
+                var dbName = builder.Configuration.GetValue<string>("CriptoGridDatabase:DatabaseName");
+                return client.GetDatabase(dbName);
+            });
+
+            builder.Services.AddSingleton<LoginService>();
+
+            builder.Services.AddScoped<PublicDataService>();
+
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+            using (var scope = app.Services.CreateScope())
+            {
+                var publicDataService = scope.ServiceProvider.GetRequiredService<PublicDataService>();
+                publicDataService.EnsureIndexesExistAsync().Wait();
+            }
+
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
@@ -29,7 +49,6 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 

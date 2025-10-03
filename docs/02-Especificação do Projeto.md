@@ -206,22 +206,25 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 ### Requisitos Funcionais
 
-| ID | Descrição | Prioridade |
-|:---|:--- |:---|
-| RF-01 | O sistema deve consumir periodicamente uma API pública. | Alta |
-| RF-02 | O sistema deve armazenar em um banco de dados NoSQL os dados coletados da API. | Alta |
-| RF-03 | O sistema deve manter registros históricos dos dados por moeda. | Alta |
-| RF-04 | O sistema deve ter uma API REST para seguir o modelo cliente-servidor. | Alta |
-| RF-05 | O sistema deve permitir aplicar filtros por período ou categoria. | Alta |
-| RF-06 | O sistema deve permitir ordenação por ordem alfabética, preço, volume ou market cap. | Alta |
-| RF-07 | O sistema deve permitir que o usuário exporte e baixe os dados filtrados em formato CSV diretamente pela interface. | Alta |
-| RF-08 | O sistema deve exibir um painel com dados resumidos para o período selecionado, incluindo preço máximo, preço mínimo e variação percentual 24h (%). | Alta |
-| RF-09 | O sistema deve exibir gráficos de vela e tabelas de cotação de criptomoedas. | Alta |
-| RF-10 | O sistema deve exibir loading states durante a coleta de dados ou carregamento de gráficos. | Alta |
-| RF-11 | O sistema deve permitir ao usuário selecionar uma moeda e um período para análise. | Alta |
-| RF-12 | O sistema deve realizar autenticação do usuário. | Alta |
-| RF-13 | O sistema deve permitir que o usuário marque as moedas favoritas dentro da área logada. | Alta |
-| RF-14 | O sistema deve fazer recomendações dentro da área logada de acordo com as preferências do usuário. | Alta |
+| ID | Descrição | Prioridade | Responsável |
+|:---|:--- |:---|:---|
+| RF-01 | O sistema deve consumir periodicamente uma API pública. | Alta | Camilla |
+| RF-02 | O sistema deve armazenar em um banco de dados NoSQL os dados coletados da API. | Alta | Camilla |
+| RF-03 | O sistema deve manter registros históricos dos dados por moeda. | Alta | Camilla |
+| RF-04 | O sistema deve ter uma API REST para seguir o modelo cliente-servidor. | Alta |Giovanni|
+| RF-05 | O sistema deve permitir aplicar filtros por período ou categoria. | Alta | Camilla |
+| RF-06 | O sistema deve permitir ordenação por ordem alfabética, preço, volume ou market cap. | Alta | Giovanni |
+| RF-07 | O sistema deve permitir que o usuário exporte e baixe os dados filtrados em formato CSV diretamente pela interface. | Alta | Junio |
+| RF-08 | O sistema deve exibir um painel com dados resumidos para o período selecionado, incluindo preço máximo, preço mínimo e variação percentual 24h (%). | Alta | Junio |
+| RF-09 | O sistema deve exibir gráficos de vela e tabelas de cotação de criptomoedas. | Alta | Andre |
+| RF-10 | O sistema deve exibir loading states durante a coleta de dados ou carregamento de gráficos. | Alta | Andre |
+| RF-11 | O sistema deve permitir ao usuário selecionar uma moeda e um período para análise. | Alta | Camilla |
+| RF-12 | O sistema deve realizar autenticação do usuário. | Alta | Bruno |
+| RF-13 | O sistema deve permitir que o usuário marque as moedas favoritas dentro da área logada. | Alta | Bruno |
+| RF-14 | O sistema deve fazer recomendações dentro da área logada de acordo com as preferências do usuário. | Alta | Giovanni |
+| RF-15 | O sistema deve permitir que o usuário escolha a moeda de referência do usuário | Alta | s/ responsável |
+| RF-16 | O sistema deve permitir que o usuário visualize as moedas em tendência mais recentes | Alta | s/ responsável |
+| RF-17 | O sistema deve permitir que o usuário receba notificação das novas moedas lançadas dentro da área logada | Alta | s/responsável |
 
 ### Requisitos não Funcionais
 
@@ -233,8 +236,6 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 |RNF-04| O sistema deve garantir alta disponibilidade, permitindo que os usuários acessem os dados 24/7, salvo períodos programados de manutenção. |  Média |
 |RNF-05| O sistema deve apresentar uma interface intuitiva e minimalista, priorizando usabilidade e clareza das informações. |  Alta |
 |RNF-06| O sistema deve suportar atualizações automáticas periódicas dos dados sem intervenção manual do usuário. |  Média |
-
-Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
 
 - [Requisitos Funcionais
  (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
@@ -281,9 +282,13 @@ De acordo com o PMBoK v6 as dez áreas que constituem os pilares para gerenciar 
 
 ## Gerenciamento de Tempo
 
-Com diagramas bem organizados que permitem gerenciar o tempo nos projetos, o gerente de projetos agenda e coordena tarefas dentro de um projeto para estimar o tempo necessário de conclusão.
-
-![Diagrama de rede simplificado notação francesa (método francês)](img/02-diagrama-rede-simplificado.png)
+| Etapa | Duração | Descrição | 
+| ----- | ------- | --------- |
+| Etapa 1| 01/08 a 07/09| Concepção, Proposta de Solução e Início da Elaboração do Projeto da Solução |
+| Etapa 2| 08/09 a 05/10| Desenvolvimento do Back-end: Web API |
+| Etapa 3| 06/10 a 26/10| Desenvolvimento do Front-end: Web |
+| Etapa 4| 27/10 a 16/11| Desenvolvimento do Front-end: Mobile |
+| Etapa 5| 17/11 a 07/12| Diagnóstico, entrega da solução e apresentação |
 
 O gráfico de Gantt ou diagrama de Gantt também é uma ferramenta visual utilizada para controlar e gerenciar o cronograma de atividades de um projeto. Com ele, é possível listar tudo que precisa ser feito para colocar o projeto em prática, dividir em atividades e estimar o tempo necessário para executá-las.
 
