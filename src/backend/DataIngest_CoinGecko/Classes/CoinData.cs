@@ -1,16 +1,15 @@
-﻿using System.Text.Json.Serialization;
-using MongoDB.Bson;
+﻿using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
+using System.Text.Json.Serialization;
 
 public class CoinData
 {
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
-    public ObjectId _id { get; set; }
-
+    public string? MongoId { get; set; } 
 
     [JsonPropertyName("id")]
-    [BsonElement("coin_id")] 
+    [BsonElement("coin_id")]
     public string CoinGeckoId { get; set; } = string.Empty;
 
     [JsonPropertyName("symbol")]
