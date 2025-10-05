@@ -1,5 +1,110 @@
 [
   {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.ExportController",
+    "Method": "ExportCoinData",
+    "RelativePath": "api/Export/CoinData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.PublicDataController",
+    "Method": "Post",
+    "RelativePath": "api/PublicData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "newCoinData",
+        "Type": "pmv_ads_2025_2_e4_CriptoGrid_t1.Models.CoinData",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.PublicDataController",
+    "Method": "Get",
+    "RelativePath": "api/PublicData/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "pmv_ads_2025_2_e4_CriptoGrid_t1.Models.CoinData",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.PublicDataController",
+    "Method": "Delete",
+    "RelativePath": "api/PublicData/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.PublicDataController",
+    "Method": "Update",
+    "RelativePath": "api/PublicData/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "updatedCoinData",
+        "Type": "pmv_ads_2025_2_e4_CriptoGrid_t1.Models.CoinData",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.SummaryController",
+    "Method": "GetCoinSummary",
+    "RelativePath": "api/Summary/coin-summary/{coinId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "coinId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.UserAuthController",
     "Method": "Post",
     "RelativePath": "api/UserAuth",

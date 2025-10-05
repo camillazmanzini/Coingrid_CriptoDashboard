@@ -11,11 +11,10 @@
 using System;
 using System.Reflection;
 
-[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("dotnet-DataIngest_CoinGecko-6b9a227b-1b49-40c8-acf2-0a9727857678")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("DataIngest-CoinGecko")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+54b16cd815bf76b7873dacc974c149b36cd95aa2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a8086f0f184d14777bcc67180de1d2cac7333ce8")]
 [assembly: System.Reflection.AssemblyProductAttribute("DataIngest-CoinGecko")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DataIngest-CoinGecko")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

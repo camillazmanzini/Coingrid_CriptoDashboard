@@ -37,7 +37,6 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
             using (var scope = app.Services.CreateScope())
             {
                 var publicDataService = scope.ServiceProvider.GetRequiredService<PublicDataService>();
-                publicDataService.EnsureIndexesExistAsync().Wait();
             }
 
             if (app.Environment.IsDevelopment())

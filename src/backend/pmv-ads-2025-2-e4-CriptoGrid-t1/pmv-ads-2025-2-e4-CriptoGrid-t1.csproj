@@ -8,9 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Controllers\NovaPasta\**" />
     <Compile Remove="Views\**" />
+    <Content Remove="Controllers\NovaPasta\**" />
     <Content Remove="Views\**" />
+    <EmbeddedResource Remove="Controllers\NovaPasta\**" />
     <EmbeddedResource Remove="Views\**" />
+    <None Remove="Controllers\NovaPasta\**" />
     <None Remove="Views\**" />
   </ItemGroup>
 
