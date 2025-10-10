@@ -206,22 +206,25 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 ### Requisitos Funcionais
 
-| ID | Descrição | Prioridade |
-|:---|:--- |:---|
-| RF-01 | O sistema deve consumir periodicamente uma API pública. | Alta |
-| RF-02 | O sistema deve armazenar em um banco de dados NoSQL os dados coletados da API. | Alta |
-| RF-03 | O sistema deve manter registros históricos dos dados por moeda. | Alta |
-| RF-04 | O sistema deve ter uma API REST para seguir o modelo cliente-servidor. | Alta |
-| RF-05 | O sistema deve permitir aplicar filtros por período ou categoria. | Alta |
-| RF-06 | O sistema deve permitir ordenação por ordem alfabética, preço, volume ou market cap. | Alta |
-| RF-07 | O sistema deve permitir que o usuário exporte e baixe os dados filtrados em formato CSV diretamente pela interface. | Alta |
-| RF-08 | O sistema deve exibir um painel com dados resumidos para o período selecionado, incluindo preço máximo, preço mínimo e variação percentual 24h (%). | Alta |
-| RF-09 | O sistema deve exibir gráficos de vela e tabelas de cotação de criptomoedas. | Alta |
-| RF-10 | O sistema deve exibir loading states durante a coleta de dados ou carregamento de gráficos. | Alta |
-| RF-11 | O sistema deve permitir ao usuário selecionar uma moeda e um período para análise. | Alta |
-| RF-12 | O sistema deve realizar autenticação do usuário. | Alta |
-| RF-13 | O sistema deve permitir que o usuário marque as moedas favoritas dentro da área logada. | Alta |
-| RF-14 | O sistema deve fazer recomendações dentro da área logada de acordo com as preferências do usuário. | Alta |
+| ID | Descrição | Prioridade | Responsável |
+|:---|:--- |:---|:---|
+| RF-01 | O sistema deve consumir periodicamente uma API pública. | Alta | Camilla |
+| RF-02 | O sistema deve armazenar em um banco de dados NoSQL os dados coletados da API. | Alta | Camilla |
+| RF-03 | O sistema deve manter registros históricos dos dados por moeda. | Alta | Camilla |
+| RF-04 | O sistema deve ter uma API REST para seguir o modelo cliente-servidor. | Alta |Giovanni|
+| RF-05 | O sistema deve permitir aplicar filtros por período ou categoria. | Alta | Camilla |
+| RF-06 | O sistema deve permitir ordenação por ordem alfabética, preço, volume ou market cap. | Alta | Giovanni |
+| RF-07 | O sistema deve permitir que o usuário exporte e baixe os dados filtrados em formato CSV diretamente pela interface. | Alta | Junio |
+| RF-08 | O sistema deve exibir um painel com dados resumidos para o período selecionado, incluindo preço máximo, preço mínimo e variação percentual 24h (%). | Alta | Junio |
+| RF-09 | O sistema deve exibir gráficos de vela e tabelas de cotação de criptomoedas. | Alta | Andre |
+| RF-10 | O sistema deve exibir loading states durante a coleta de dados ou carregamento de gráficos. | Alta | Andre |
+| RF-11 | O sistema deve permitir ao usuário selecionar uma moeda e um período para análise. | Alta | Camilla |
+| RF-12 | O sistema deve realizar autenticação do usuário. | Alta | Bruno |
+| RF-13 | O sistema deve permitir que o usuário marque as moedas favoritas dentro da área logada. | Alta | Bruno |
+| RF-14 | O sistema deve fazer recomendações dentro da área logada de acordo com as preferências do usuário. | Alta | Giovanni |
+| RF-15 | O sistema deve permitir que o usuário escolha a moeda de referência do usuário | Alta | s/ responsável |
+| RF-16 | O sistema deve permitir que o usuário visualize as moedas em tendência mais recentes | Alta | s/ responsável |
+| RF-17 | O sistema deve permitir que o usuário receba notificação das novas moedas lançadas dentro da área logada | Alta | s/responsável |
 
 ### Requisitos não Funcionais
 

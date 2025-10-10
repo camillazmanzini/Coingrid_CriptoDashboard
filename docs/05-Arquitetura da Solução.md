@@ -147,9 +147,44 @@ Entregar um arquivo banco.sql contendo os scripts de criação das tabelas do ba
 
 ## Tecnologias Utilizadas
 
-Descreva aqui qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas.
+Para implementação da solução, uma arquitetura de microsserviços foi adotada, utilizando ferramentas já conhecidas no mercado. As tecnologias cobrem desde o desenvolvimento das interfaces de usuário (front-end) e a lógica de negócio (back-end/APIS) até o gerenciamento dos dados.
 
-Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
+### Linguagens e frameworks de desenvolvimento
+
+<img width="727" height="332" alt="image" src="https://github.com/user-attachments/assets/24500626-e20d-484c-b471-3585e11de49e" />
+
+### Banco de dados
+
+<img width="840" height="114" alt="image" src="https://github.com/user-attachments/assets/a4d631db-bc07-470b-9aee-eb24a583c4a5" />
+
+### Ferramentas e outras tecnologias
+
+<img width="836" height="116" alt="image" src="https://github.com/user-attachments/assets/314c1f46-2588-4f36-9220-1c90c313df79" />
+
+## Relação entre as Tecnologias e Fluxo de Interação
+
+A figura localizada no início da parte 5 da documentação, no campo "Visão Geral", ilustra a arquitetura geral do sistema e o fluxo de interação, demonstrando como as tecnologias estão interligadas para servir ao usuário.
+
+### Explicação do Fluxo de Interação
+O sistema é construído em torno de uma API central que atua como o ponto de entrada para todas as interações do usuário, sejam elas originadas de um dispositivo Mobile ou do Frontend Web (ambos desenvolvidos com React e Chart.js).
+
+1. Interação do Usuário: O usuário inicia a interação a partir do aplicativo Mobile ou da página Web.
+
+2. Chamada à API (REST API Calls): A aplicação front-end envia requisições formatadas no padrão REST para o ponto central da API.
+
+3. Encaminhamento para Microsserviços (C#): A API direciona a requisição para o microsserviço C# apropriado:
+
+    a. Serviço de Login: Para autenticar o usuário, interagindo com a coleção user_auth_data (MongoDB).
+
+    b. Serviço de Dados da Área Logada: Para funcionalidades exclusivas de usuários autenticados (Ex: dados de portfólio), interagindo com a coleção users_coins_data (MongoDB).
+
+    c. Serviço de Dados Públicos: Para informações que não requerem login, como dados gerais de moedas, consultando as coleções coin_data e users_coins_data (MongoDB).
+
+4. Ingestão de Dados (Fluxo Back-end): Separadamente, o Serviço de Ingestão de Dados (C#) é responsável por consumir de forma contínua ou agendada uma API Pública Externa. Ele processa esses dados e os armazena na coleção coin_data (MongoDB), garantindo que os dados servidos aos usuários estejam sempre atualizados.
+
+5. Retorno: O microsserviço C# processa a lógica de negócio, interage com o MongoDB conforme necessário, e devolve a resposta através da API de volta para a aplicação front-end (Mobile ou Web), que utiliza o React para atualizar a interface e o Chart.js para exibir gráficos.
+
+
 
 ## Hospedagem
 
