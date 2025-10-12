@@ -6,7 +6,9 @@
 ![Logo fundo escuro](./img/LogoEscuro.png "Logo fundo escuro") 
 
 https://fonts.google.com/specimen/Orbitron
+
 https://fonts.google.com/specimen/Bungee
+
 https://fonts.google.com/specimen/Exo+2
 
 ## CSS Padrão da Aplicação
