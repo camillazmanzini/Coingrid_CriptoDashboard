@@ -2,8 +2,7 @@
 
 ![Paleta de Cores](./img/PaletaDeCores.png "Paleta de Cores") 
 
-![Logo fundo claro](./img/LogoClaro.png "Logo fundo claro") 
-![Logo fundo escuro](./img/LogoEscuro.png "Logo fundo escuro") 
+![Logo](./img/LOGO.png "Logo") 
 
 https://fonts.google.com/specimen/Orbitron
 
