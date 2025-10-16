@@ -26,7 +26,7 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
             // Ex: var coin = await _publicDataService.GetAsync(id);
             var coin = _publicDataService.GetAsync(id);
             if (coin is null) return NotFound(new { Message = "Algo deu errado" });
-            return coin;
+            return Ok(coin);
         }
 
         // INÍCIO DO RF05
@@ -66,10 +66,10 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
         public async Task<IActionResult> Post(CoinData newCoinData)
         {
             await _publicDataService.CreateAsync(newCoinData);
-            return CreatedAtAction(nameof(Get), new { Id = newCoinData.Id }, newCoinData);
+            return CreatedAtAction(nameof(Get), new { Id = newCoinData.CoinGeckoId }, newCoinData);
         }
 
-        [HttpDelete("{id:lenght(24)}")]
+        [HttpDelete("{id:length(24)}")]
         public async Task<IActionResult> Delete(string id)
         {
             var coin = _publicDataService.GetAsync(id);
@@ -86,7 +86,7 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
             if (coinData == null)
                 return NotFound(new { Message = "Algo deu errado" });
 
-            UpdateCoinData.Id = coinData.Id;
+            UpdateCoinData.CoinGeckoId = coinData.CoinGeckoId;
 
             await _publicDataService.UpdateAsync(id, UpdateCoinData);
             return NoContent();

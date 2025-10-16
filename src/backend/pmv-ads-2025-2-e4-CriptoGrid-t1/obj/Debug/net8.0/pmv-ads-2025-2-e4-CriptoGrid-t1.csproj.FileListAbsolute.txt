@@ -34,7 +34,6 @@ C:\Users\T-Gamer\Documents\GitHub\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-i
 C:\Users\T-Gamer\Documents\GitHub\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\pmv-ads-2025-2-e4-CriptoGrid-t1\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.pmv-ads-2025-2-e4-CriptoGrid-t1.props
 C:\Users\T-Gamer\Documents\GitHub\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\pmv-ads-2025-2-e4-CriptoGrid-t1\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.pmv-ads-2025-2-e4-CriptoGrid-t1.props
 C:\Users\T-Gamer\Documents\GitHub\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\pmv-ads-2025-2-e4-CriptoGrid-t1\obj\Debug\net8.0\staticwebassets.pack.json
-C:\Users\T-Gamer\Documents\GitHub\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\pmv-ads-2025-2-e4-CriptoGrid-t1\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\T-Gamer\Documents\GitHub\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\pmv-ads-2025-2-e4-CriptoGrid-t1\obj\Debug\net8.0\pmv-ads-.108D2F29.Up2Date
 C:\Users\T-Gamer\Documents\GitHub\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\pmv-ads-2025-2-e4-CriptoGrid-t1\obj\Debug\net8.0\pmv-ads-2025-2-e4-CriptoGrid-t1.dll
 C:\Users\T-Gamer\Documents\GitHub\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\pmv-ads-2025-2-e4-CriptoGrid-t1\obj\Debug\net8.0\refint\pmv-ads-2025-2-e4-CriptoGrid-t1.dll

@@ -1,5 +1,105 @@
 [
   {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.PublicDataController",
+    "Method": "Post",
+    "RelativePath": "api/PublicData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "newCoinData",
+        "Type": "CoinData",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.PublicDataController",
+    "Method": "GetHistoricalData",
+    "RelativePath": "api/PublicData/{coinId}/history",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "coinId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "timeframe",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.PublicDataController",
+    "Method": "Get",
+    "RelativePath": "api/PublicData/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CoinData",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.PublicDataController",
+    "Method": "Delete",
+    "RelativePath": "api/PublicData/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.PublicDataController",
+    "Method": "Update",
+    "RelativePath": "api/PublicData/{Id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "UpdateCoinData",
+        "Type": "CoinData",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers.UserAuthController",
     "Method": "Post",
     "RelativePath": "api/UserAuth",
