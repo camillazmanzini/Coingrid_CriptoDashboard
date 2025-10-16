@@ -31,7 +31,15 @@ coverage/
 *.user
 *.userosscache
 *.sln.docstates
-*.vsidx
+**.vsidx
+
+
+.bin/
+.Debug/
+.net8.0/
+**.dll
+
+.obj/
 
 # Visual Studio Code
 .vscode/
@@ -85,10 +93,3 @@ src/frontend/out/
 src/frontend/build/
 src/frontend/.env
 src/frontend/.env.*
-
-################################################################################
-# Arquivos do Visual Studio (Ignorar Cache e Configurações de Usuário)
-################################################################################
-.vs/
-# Os arquivos .vsidx são especificamente o que deu erro
-*.vsidx
