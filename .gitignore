@@ -87,9 +87,9 @@ src/backend/.env.*
 # ===============================
 #  Frontend (ex: React, Next.js)
 # ===============================
-src/frontend/node_modules/
-src/frontend/.next/
-src/frontend/out/
-src/frontend/build/
-src/frontend/.env
-src/frontend/.env.*
+src/web/node_modules/
+src/web/.next/
+src/web/out/
+src/web/build/
+src/web/.env
+src/web/.env.*
