@@ -79,6 +79,7 @@ logs/
 #  Backend (ex: Express, NestJS)
 # ===============================
 src/backend/**/*.tsbuildinfo
+src/backend/DataIngest_CoinGecko/obj/
 src/backend/coverage/
 src/backend/dist/
 src/backend/.env
