@@ -31,7 +31,15 @@ coverage/
 *.user
 *.userosscache
 *.sln.docstates
-*.vsidx
+**.vsidx
+
+
+.bin/
+.Debug/
+.net8.0/
+**.dll
+
+.obj/
 
 # Visual Studio Code
 .vscode/
@@ -59,7 +67,7 @@ Desktop.ini
 .nfs*
 
 # ===============================
-#  Logs e temporários
+#  Logs e temporÃ¡rios
 # ===============================
 *.log
 logs/
@@ -79,16 +87,9 @@ src/backend/.env.*
 # ===============================
 #  Frontend (ex: React, Next.js)
 # ===============================
-src/frontend/node_modules/
-src/frontend/.next/
-src/frontend/out/
-src/frontend/build/
-src/frontend/.env
-src/frontend/.env.*
-
-################################################################################
-# Arquivos do Visual Studio (Ignorar Cache e Configurações de Usuário)
-################################################################################
-.vs/
-# Os arquivos .vsidx são especificamente o que deu erro
-*.vsidx
+src/web/node_modules/
+src/web/.next/
+src/web/out/
+src/web/build/
+src/web/.env
+src/web/.env.*
