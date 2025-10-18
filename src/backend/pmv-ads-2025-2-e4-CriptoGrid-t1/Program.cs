@@ -9,7 +9,21 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
     {
         public static void Main(string[] args)
         {
+
             var builder = WebApplication.CreateBuilder(args);
+
+            var allowDev = "_allowDev";
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy(name: allowDev,
+                    policy =>
+                    {
+                        policy.WithOrigins("http://localhost:5173") //porta pra acessar o vite
+                              .AllowAnyHeader()
+                              .AllowAnyMethod();
+                    });
+            });
+
 
             builder.Services.Configure<CriptoGridDatabaseSettings>(
                 builder.Configuration.GetSection("CriptoGridDatabase"));
@@ -45,6 +59,8 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+
+            app.UseCors(allowDev);
 
             app.UseHttpsRedirection();
 

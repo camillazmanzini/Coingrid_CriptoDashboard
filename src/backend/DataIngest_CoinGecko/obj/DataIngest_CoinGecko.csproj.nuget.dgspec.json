@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\camil\\Downloads\\Repositorios\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\DataIngest_CoinGecko\\DataIngest_CoinGecko.csproj": {}
+    "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\DataIngest_CoinGecko\\DataIngest_CoinGecko.csproj": {}
   },
   "projects": {
-    "C:\\Users\\camil\\Downloads\\Repositorios\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\DataIngest_CoinGecko\\DataIngest_CoinGecko.csproj": {
+    "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\DataIngest_CoinGecko\\DataIngest_CoinGecko.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\camil\\Downloads\\Repositorios\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\DataIngest_CoinGecko\\DataIngest_CoinGecko.csproj",
+        "projectUniqueName": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\DataIngest_CoinGecko\\DataIngest_CoinGecko.csproj",
         "projectName": "DataIngest_CoinGecko",
-        "projectPath": "C:\\Users\\camil\\Downloads\\Repositorios\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\DataIngest_CoinGecko\\DataIngest_CoinGecko.csproj",
-        "packagesPath": "C:\\Users\\camil\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\camil\\Downloads\\Repositorios\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\DataIngest_CoinGecko\\obj\\",
+        "projectPath": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\DataIngest_CoinGecko\\DataIngest_CoinGecko.csproj",
+        "packagesPath": "C:\\Users\\T-Gamer\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\T-Gamer\\Documents\\GitHub\\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\\src\\backend\\DataIngest_CoinGecko\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\camil\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\T-Gamer\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -84,7 +84,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.200/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.203/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
