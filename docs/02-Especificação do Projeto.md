@@ -222,9 +222,9 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | RF-12 | O sistema deve realizar autenticação do usuário. | Alta | Bruno |
 | RF-13 | O sistema deve permitir que o usuário marque as moedas favoritas dentro da área logada. | Alta | Bruno |
 | RF-14 | O sistema deve fazer recomendações dentro da área logada de acordo com as preferências do usuário. | Alta | Giovanni |
-| RF-15 | O sistema deve permitir que o usuário escolha a moeda de referência do usuário | Alta | s/ responsável |
-| RF-16 | O sistema deve permitir que o usuário visualize as moedas em tendência mais recentes | Alta | s/ responsável |
-| RF-17 | O sistema deve permitir que o usuário receba notificação das novas moedas lançadas dentro da área logada | Alta | s/responsável |
+| RF-15 | O sistema deve permitir que o usuário escolha a moeda de referência do usuário | Alta | Guilherme |
+| RF-16 | O sistema deve permitir que o usuário visualize as moedas em tendência mais recentes | Alta | Guilherme |
+| RF-17 | O sistema deve permitir que o usuário receba notificação das novas moedas lançadas dentro da área logada | Alta | André |
 
 ### Requisitos não Funcionais
 
