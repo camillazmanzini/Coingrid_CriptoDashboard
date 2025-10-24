@@ -1,8 +1,17 @@
+import { useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Perfil from "./pages/Profile";
+import { getCoins } from "@/api/api";
 
 export default function App() {
+
+  useEffect(() => {
+    getCoins()
+      .then((data) => console.log("✅ API respondeu:", data))
+      .catch((err) => console.error("❌ Erro na API:", err));
+  }, []);
+
   return (
     <BrowserRouter>
       <Routes>
