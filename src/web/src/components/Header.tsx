@@ -1,4 +1,5 @@
-import { Home, Search, User } from "lucide-react";
+import { Search, User } from "lucide-react";
+import { Link } from "react-router-dom";
 import logo from "@assets/logo.svg";
 import "../styles/global.css";
 import "../styles/Header.css";
@@ -10,10 +11,9 @@ export default function Header() {
         <img src={logo} alt="Logo" className="logo" />
         <h1 className="app-name">CriptoGrid</h1>
 
-        <a href="/" className="nav-btn home-inline">
-          <Home size={22} />
-          <span>Home</span>
-        </a>
+      <Link to="/" className="nav-btn home-inline">
+      <span>Home</span>
+      </Link>
       </div>
 
       <nav className="header-right">
@@ -25,11 +25,10 @@ export default function Header() {
             className="search-input"
           />
         </div>
-
-        <a href="/perfil" className="nav-btn">
+        <Link to="/perfil" className="nav-btn">
           <User size={22} />
           <span>Perfil</span>
-        </a>
+        </Link>
       </nav>
     </header>
   );
