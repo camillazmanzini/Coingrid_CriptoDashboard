@@ -1,6 +1,6 @@
 import Footer from "@/components/Footer";
 import Header from "../components/Header";
-import HomeCoinTable from "../components/Home_Table_Relevantes";
+import HomeCoinTable from "../components/Home_Table_Relevantes.tsx";
 import HomeTrendTable from "../components/Home_Table_Tendencia";
 import React, { useState } from "react";
 

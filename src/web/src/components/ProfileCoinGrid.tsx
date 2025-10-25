@@ -23,7 +23,7 @@ import { Link } from "react-router-dom";
       coins: Coin[];    
     }
 
-    export default function ProfileCoinGrid({ coins }: ProfileCoinGridProps) {
+    export default function ProfileCoinGrid({ coins }: CoinListProps) {
 
     return (
     <div>
