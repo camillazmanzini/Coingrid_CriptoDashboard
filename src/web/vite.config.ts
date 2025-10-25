@@ -22,7 +22,7 @@ export default defineConfig({
     open: true,
     proxy: {
       '/api': {
-        target: 'https://localhost:7031',
+        target: 'http://localhost:5044',
         changeOrigin: true,
         secure: false,
       },

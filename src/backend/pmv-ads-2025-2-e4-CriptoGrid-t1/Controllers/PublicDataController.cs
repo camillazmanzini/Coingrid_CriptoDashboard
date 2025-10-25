@@ -22,9 +22,16 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
         [HttpGet("{id:length(24)}")]
         public async Task<ActionResult<CoinData>> Get(string id)
         {
-            // Nota: Se GetAsync retornar Task<CoinData>, deve-se usar 'await' aqui. 
-            // Ex: var coin = await _publicDataService.GetAsync(id);
-            var coin = _publicDataService.GetAsync(id);
+            var coin = await _publicDataService.GetAsync(id);
+            if (coin is null) return NotFound(new { Message = "Algo deu errado" });
+            return Ok(coin);
+        }
+
+  
+        [HttpGet("{CoinGeckoId}")]
+        public async Task<ActionResult<CoinData>> GetByCoinGeckoId([FromRoute] string CoinGeckoId)
+        {
+            var coin = await _publicDataService.GetCoinGeckoAsync(CoinGeckoId);
             if (coin is null) return NotFound(new { Message = "Algo deu errado" });
             return Ok(coin);
         }
@@ -72,7 +79,7 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
         [HttpDelete("{id:length(24)}")]
         public async Task<IActionResult> Delete(string id)
         {
-            var coin = _publicDataService.GetAsync(id);
+            var coin = await _publicDataService.GetAsync(id);
             if (coin is null)
                 return NotFound(new { Message = "Algo deu errado aqui tmb" });
 

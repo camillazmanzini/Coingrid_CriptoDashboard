@@ -4,18 +4,18 @@ Visão geral da interação do usuário pelas telas do sistema e protótipo inte
 
 ## Diagrama de Fluxo
 
-![Diagrama de Fluxo](./img/COLOQUEONOMEAQUI.png "Diagrama de Fluxo")
+![Diagrama de Fluxo](https://github.com/GiovanniShintaku/imageDump/blob/main/diagramaFluxoCriptoGrid.png)
 
 ## Wireframes
 
-![Home](./img/COLOQUEONOMEAQUI.png "Home")
+![Home](https://github.com/GiovanniShintaku/imageDump/blob/main/criptoHome.png)
 Atende aos RFs 05, 06, 07, 08, 09, 10, 11 e 13.
 
-![Coin Screen](./img/COLOQUEONOMEAQUI.png "Coin Screen")
+![Coin Screen](https://github.com/GiovanniShintaku/imageDump/blob/main/criptoCoin.png)
 Atende aos RFs 05, 07, 09, 10, 11 e 13.
 
-![Meu Perfil](./img/COLOQUEONOMEAQUI.png "Meu Perfil")
+![Meu Perfil](https://github.com/GiovanniShintaku/imageDump/blob/main/CriptoPerfil.png)
 Atende aos RFs 12, 14, 15 e 17.
 
-![Login](./img/COLOQUEONOMEAQUI.png "Login")
+![Login](https://github.com/GiovanniShintaku/imageDump/blob/main/criptoLogin.png)
 Atende ao RF 12.
