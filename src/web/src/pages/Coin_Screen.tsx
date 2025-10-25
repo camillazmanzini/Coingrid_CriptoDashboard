@@ -2,7 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Header from "@components/Header";
 import Footer from "@components/Footer";
-import CoinScreenPlaceholder from "@components/CoinScreenPlaceholder"; 
+import CoinScreenPlaceholder from "@components/CoinScreenPlaceholder";
 import { getCoinById } from "@/api/api";
 import type { CoinData } from "@/types/coin";
 
@@ -32,7 +32,6 @@ export default function CoinScreen() {
   return (
     <>
       <Header />
-
       <main className="min-h-screen text-white p-6 flex flex-col items-center">
         {loading ? (
           <p className="mt-32 text-gray-400 animate-pulse">
@@ -49,7 +48,6 @@ export default function CoinScreen() {
           <p>Coin não encontrada.</p>
         )}
       </main>
-
       <Footer />
     </>
   );
