@@ -45,6 +45,7 @@
 }
 
 .nav-btn {
+    cursor: pointer;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -57,10 +58,6 @@
 .nav-btn svg {
   width: 22px;          
   height: 22px;
-}
-.nav-btn:hover {
-  color: var(--accent);
-  text-shadow: 0 0 6px var(--accent);
 }
 .nav-btn:hover {
   color: var(--accent);
