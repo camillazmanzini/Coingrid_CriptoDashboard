@@ -28,10 +28,10 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
         }
 
   
-        [HttpGet("{coinGeckoId}")]
-        public async Task<ActionResult<CoinData>> GetByCoinGeckoId(string id)
+        [HttpGet("{CoinGeckoId}")]
+        public async Task<ActionResult<CoinData>> GetByCoinGeckoId([FromRoute] string CoinGeckoId)
         {
-            var coin = await _publicDataService.GetCoinGeckoAsync(id);
+            var coin = await _publicDataService.GetCoinGeckoAsync(CoinGeckoId);
             if (coin is null) return NotFound(new { Message = "Algo deu errado" });
             return Ok(coin);
         }

@@ -49,9 +49,9 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Services
         }
 
         // Métodos CRUD para usar 'CoinGeckoId' 
-        public async Task<CoinData> GetCoinGeckoAsync(string id)
+        public async Task<CoinData> GetCoinGeckoAsync(string CoinGeckoId)
         {
-            return await _CoinDataCollection.Find(c => c.CoinGeckoId == id).FirstOrDefaultAsync();
+            return await _CoinDataCollection.Find(c => c.CoinGeckoId == CoinGeckoId).FirstOrDefaultAsync();
         }
 
         //Acredito que esse método não va ser usado, sla
