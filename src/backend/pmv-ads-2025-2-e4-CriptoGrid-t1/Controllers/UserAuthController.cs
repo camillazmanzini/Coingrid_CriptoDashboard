@@ -21,7 +21,7 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
            var user = await _loginService.GetAsync(id);
             if (user == null)
                 return NotFound(new {Message = "Algo deu errado aqui"});
-            return user;
+            return Ok(user);
         }
             
 
