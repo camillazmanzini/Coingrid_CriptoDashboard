@@ -60,3 +60,10 @@ C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-
 C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\DataIngest_CoinGecko\obj\Debug\net8.0\DataIngest_CoinGecko.pdb
 C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\DataIngest_CoinGecko\obj\Debug\net8.0\DataIngest_CoinGecko.genruntimeconfig.cache
 C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\DataIngest_CoinGecko\obj\Debug\net8.0\ref\DataIngest_CoinGecko.dll
+C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\DataIngest_CoinGecko\bin\Debug\net8.0\AWSSDK.Core.dll
+C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\DataIngest_CoinGecko\bin\Debug\net8.0\AWSSDK.SecurityToken.dll
+C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\DataIngest_CoinGecko\bin\Debug\net8.0\MongoDB.Driver.Core.dll
+C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\DataIngest_CoinGecko\bin\Debug\net8.0\MongoDB.Libmongocrypt.dll
+C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\DataIngest_CoinGecko\bin\Debug\net8.0\runtimes\linux\native\libmongocrypt.so
+C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\DataIngest_CoinGecko\bin\Debug\net8.0\runtimes\osx\native\libmongocrypt.dylib
+C:\Users\camil\Downloads\Repositorios\pmv-ads-2025-2-e4-infra-t1-pmv-ads-2025-2-e4-infra-t1\src\backend\DataIngest_CoinGecko\bin\Debug\net8.0\runtimes\win\native\mongocrypt.dll

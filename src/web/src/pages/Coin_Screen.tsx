@@ -4,7 +4,6 @@ import Header from "@components/Header";
 import Footer from "@components/Footer";
 import CoinScreenPlaceholder from "@components/CoinScreenPlaceholder";
 import FiltroData_Grafico from "@components/FiltroData_Grafico";
-// 🔹 Importa o getCoinHistory (faltava)
 import { getCoinHistory } from "@/api/api";
 import type { CoinData } from "@/types/coin";
 import "@/styles/global.css";
@@ -16,7 +15,6 @@ export default function CoinScreen() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // 🔹 Busca o histórico da moeda (já que /api/PublicData/{id} ainda não existe)
     const fetchCoin = async () => {
       if (!id) return;
       try {
@@ -29,7 +27,6 @@ export default function CoinScreen() {
           return;
         }
 
-        // 🔹 Usa o primeiro documento (contém info geral + OHLC)
         const latest = history[0];
         console.log("✅ Histórico retornado:", latest);
 
@@ -62,11 +59,6 @@ export default function CoinScreen() {
             </p>
 
             <CoinScreenPlaceholder coin={coin} />
-
-            {/* Filtro + Gráfico */}
-            <div className="w-full max-w-5xl mt-10">
-              <FiltroData_Grafico coinId={coin.coin_id ?? coin.id ?? ""} />
-            </div>
           </>
         ) : (
           <p>Coin não encontrada.</p>
