@@ -1,5 +1,5 @@
 export interface OHLCData {
-  timestamp: string; 
+  timestamp: string;
   open: number;
   high: number;
   low: number;
@@ -20,5 +20,5 @@ export interface CoinData {
   price_change_percentage_24h: number;
   last_updated: string;
   ingestion_date?: string;
-  ohlc?: OHLCData[]; 
+  ohlc?: OHLCData[];
 }

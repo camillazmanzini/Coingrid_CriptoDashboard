@@ -1,6 +1,6 @@
 import type { CoinData } from "@/types/coin";
 
-const base = import.meta.env.VITE_API_BASE_URL;
+const base = import.meta.env.VITE_API_BASE_URL ?? "/api";
 console.log("🌐 Base URL =", base);
 
 export async function getCoins(): Promise<CoinData[]> {
@@ -24,7 +24,7 @@ export async function getCoinById(id: string): Promise<CoinData> {
 }
 
 export async function getCoinHistory(id: string, timeframe: string): Promise<CoinData[]> {
-  const url = `${base}/PublicData/history/${id}?timeframe=${timeframe}`;
+  const url = `${base}/PublicData/${id}/history?timeframe=${timeframe}`;
   console.log("Chamando histórico:", url);
 
   const res = await fetch(url);

@@ -22,14 +22,16 @@ export default defineConfig({
   },
 
   server: {
-    port: 5173, 
-    open: true, 
-    proxy: {
-      '/api': {
-        target: 'https://localhost:7031',
-        changeOrigin: true,
-        secure: false, 
-      },
+  port: 5173,
+  open: true,
+  proxy: {
+    '/api': {
+      target: 'http://localhost:5044',
+      changeOrigin: true,
+      secure: false,
     },
   },
-});
+},
+
+  },
+);
