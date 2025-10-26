@@ -25,8 +25,8 @@ export default defineConfig({
     port: 5173, 
     open: true, 
     proxy: {
-      "/api": {
-        target: "https://localhost:7031", 
+      '/api': {
+        target: 'https://localhost:7031',
         changeOrigin: true,
         secure: false, 
       },
