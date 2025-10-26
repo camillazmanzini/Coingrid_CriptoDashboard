@@ -86,3 +86,43 @@ h2, h3 {
 
 /* COMO USAR NO CÓDIGO 
 import "./styles/global.css";*/
+
+.nav-btn.home-inline {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--panel);
+  margin: 4px 0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.nav-btn.home-inline:hover {
+  background: var(--accent-pink);
+  transform: scale(1.02);
+  color: white;
+}
+
+button {
+  outline: none;
+  border: none;
+}
+
+button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.25);
+  outline-offset: 2px;
+}
+
+.transition-all {
+  transition: all 0.2s ease-in-out;
+}
+button {
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.15);
+  outline-offset: 2px;
+}
