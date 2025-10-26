@@ -1,6 +1,6 @@
 using pmv_ads_2025_2_e4_CriptoGrid_t1.Models;
 using pmv_ads_2025_2_e4_CriptoGrid_t1.Services;
-using MongoDB.Driver; 
+using MongoDB.Driver;
 using Microsoft.Extensions.Options;
 
 namespace pmv_ads_2025_2_e4_CriptoGrid_t1
@@ -9,7 +9,6 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
     {
         public static void Main(string[] args)
         {
-
             var builder = WebApplication.CreateBuilder(args);
 
             var allowDev = "_allowDev";
@@ -18,12 +17,11 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
                 options.AddPolicy(name: allowDev,
                     policy =>
                     {
-                        policy.WithOrigins("http://localhost:5173") //porta pra acessar o vite
+                        policy.WithOrigins("http://localhost:5173")
                               .AllowAnyHeader()
                               .AllowAnyMethod();
                     });
             });
-
 
             builder.Services.Configure<CriptoGridDatabaseSettings>(
                 builder.Configuration.GetSection("CriptoGridDatabase"));
@@ -39,7 +37,6 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
             });
 
             builder.Services.AddSingleton<LoginService>();
-
             builder.Services.AddScoped<PublicDataService>();
 
             builder.Services.AddControllers();
@@ -61,13 +58,9 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
             }
 
             app.UseCors(allowDev);
-
             app.UseHttpsRedirection();
-
             app.UseAuthorization();
-
             app.MapControllers();
-
             app.Run();
         }
     }

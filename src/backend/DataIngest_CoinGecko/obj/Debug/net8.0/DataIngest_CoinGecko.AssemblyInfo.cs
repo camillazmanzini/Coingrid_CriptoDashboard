@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DataIngest_CoinGecko")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+918564df80ed398b8d20bb66f18d83db54e70e0b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0b5de6793b111768f5eb6e3f1b110cbda5bfdff8")]
 [assembly: System.Reflection.AssemblyProductAttribute("DataIngest_CoinGecko")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DataIngest_CoinGecko")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\pmv-ads-2025-2-e4-CriptoGrid-t1.props" />
+</Project>

@@ -12,7 +12,6 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
-
       "@components": path.resolve(__dirname, "src/components"),
       "@pages": path.resolve(__dirname, "src/pages"),
       "@api": path.resolve(__dirname, "src/api"),
@@ -22,16 +21,14 @@ export default defineConfig({
   },
 
   server: {
-  port: 5173,
-  open: true,
-  proxy: {
-    '/api': {
-      target: 'http://localhost:5044',
-      changeOrigin: true,
-      secure: false,
+    port: 5173,
+    open: true,
+    proxy: {
+      "/api": {
+        target: "http://localhost:5044",
+        changeOrigin: true,
+        secure: false,
+      },
     },
   },
-},
-
-  },
-);
+});
