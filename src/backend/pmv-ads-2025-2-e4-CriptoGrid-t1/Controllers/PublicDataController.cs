@@ -18,7 +18,6 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
             _publicDataService = publicDataService;
         }
 
-        // ✅ Lista todas as moedas (para a tela principal)
         [HttpGet]
         public async Task<ActionResult<List<CoinData>>> GetAll()
         {
@@ -30,8 +29,6 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
             return Ok(coins);
         }
 
-        // ✅ Histórico por moeda e timeframe
-        // Exemplo: GET /api/PublicData/bitcoin/history?timeframe=7d
         [HttpGet("{coinId}/history")]
         public async Task<IActionResult> GetHistoricalData(string coinId, [FromQuery] string timeframe)
         {

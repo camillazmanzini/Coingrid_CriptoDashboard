@@ -23,7 +23,6 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Services
             _ = EnsureIndexesExistAsync();
         }
 
-        // ✅ Corrigido para remover o campo temporário antes de deserializar
         public async Task<List<CoinData>> GetAllAsync()
         {
             var pipeline = new[]
@@ -49,7 +48,6 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Services
 
             var docs = await _CoinDataCollection.Aggregate<BsonDocument>(pipeline).ToListAsync();
 
-            // 🔧 Remove o campo temporário "NormalizedId" antes de converter pra CoinData
             var list = docs.Select(d =>
             {
                 d.Remove("NormalizedId");
