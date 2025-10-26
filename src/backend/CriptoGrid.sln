@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataIngest_CoinGecko", "Dat
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OHLCIngest_CoinGecko", "OHLCIngest_CoinGecko\OHLCIngest_CoinGecko.csproj", "{D54D9F13-677A-4E52-A0C2-D374EFCFE5F2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoinGrid_Teste", "CoinGrid_Teste\CoinGrid_Teste.csproj", "{C2CDC99B-7FD6-4D22-B193-F92B1CA09CD3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{D54D9F13-677A-4E52-A0C2-D374EFCFE5F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D54D9F13-677A-4E52-A0C2-D374EFCFE5F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D54D9F13-677A-4E52-A0C2-D374EFCFE5F2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C2CDC99B-7FD6-4D22-B193-F92B1CA09CD3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C2CDC99B-7FD6-4D22-B193-F92B1CA09CD3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C2CDC99B-7FD6-4D22-B193-F92B1CA09CD3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C2CDC99B-7FD6-4D22-B193-F92B1CA09CD3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
