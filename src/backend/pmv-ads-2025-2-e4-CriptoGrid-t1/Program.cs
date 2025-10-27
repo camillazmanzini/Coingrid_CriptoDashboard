@@ -65,3 +65,5 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
         }
     }
 }
+
+public partial class Program { }
