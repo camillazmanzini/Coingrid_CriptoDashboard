@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Arquivos gerados pelo Build/IDE (Visual Studio, .NET)
+[Bb]in/
+[Oo]bj/
+
+# Arquivos de metadados de assembly
+**/*AssemblyInfo.cs
