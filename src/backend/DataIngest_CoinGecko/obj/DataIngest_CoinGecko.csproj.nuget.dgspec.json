@@ -61,9 +61,13 @@
             },
             "MongoDB.Driver": {
               "target": "Package",
-              "version": "[3.5.0, )"
+              "version": "[2.24.0, )"
             },
             "System.Net.Http.Json": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "System.Text.Json": {
               "target": "Package",
               "version": "[9.0.9, )"
             }

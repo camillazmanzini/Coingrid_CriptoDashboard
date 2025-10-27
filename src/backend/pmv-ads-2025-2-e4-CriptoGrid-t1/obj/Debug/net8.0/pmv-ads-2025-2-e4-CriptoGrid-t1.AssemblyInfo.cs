@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("pmv-ads-2025-2-e4-CriptoGrid-t1")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+54b16cd815bf76b7873dacc974c149b36cd95aa2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d7365b34d39c3b6434b7275a5e4c13e656342de2")]
 [assembly: System.Reflection.AssemblyProductAttribute("pmv-ads-2025-2-e4-CriptoGrid-t1")]
 [assembly: System.Reflection.AssemblyTitleAttribute("pmv-ads-2025-2-e4-CriptoGrid-t1")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
