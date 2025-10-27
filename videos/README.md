@@ -3,3 +3,11 @@
 # Vídeo Etapa 1
 Apresentação das atribuições de cada membro da equipe na etapa 1:
 <a href="https://www.youtube.com/watch?v=TYyjlO4pong" target="_blank">Youtube</a>
+
+# Vídeo Etapa 2
+Apresentação das atribuições de cada membro da equipe na etapa 1:
+<a href="https://youtu.be/wG4EXFpBF1o" target="_blank">Youtube</a>
+
+# Vídeo Etapa 3
+Apresentação das atribuições de cada membro da equipe na etapa 1:
+<a href="https://youtu.be/KDDmKAP1tds" target="_blank">Youtube</a>
