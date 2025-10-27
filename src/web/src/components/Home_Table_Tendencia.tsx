@@ -20,18 +20,23 @@ export default function Home() {
               ? "bg-[var(--accent-pink)] text-white shadow-lg scale-105"
               : "bg-[var(--panel)] text-gray-300 hover:bg-[var(--accent-pink)] hover:text-white"
           }`}
-          onClick={() => setActiveTab("relevancia")}
+                  onClick={() => {
+                      setActiveTab("relevancia");
+                      console.log(" Mudando para aba Relevância");
+                  }}
         >
           Relevância
         </button>
 
         <button
-          className={`mx-2 px-4 py-2 rounded-md font-semibold uppercase tracking-wide transition-all duration-200 ${
-            activeTab === "tendencia"
-              ? "bg-[var(--accent-pink)] text-white shadow-lg scale-105"
-              : "bg-[var(--panel)] text-gray-300 hover:bg-[var(--accent-pink)] hover:text-white"
-          }`}
-          onClick={() => setActiveTab("tendencia")}
+                  className={`mx-2 px-4 py-2 rounded-md font-semibold uppercase tracking-wide transition-all duration-200 ${activeTab === "tendencia"
+                          ? "bg-[var(--accent-pink)] text-white shadow-lg scale-105"
+                          : "bg-[var(--panel)] text-gray-300 hover:bg-[var(--accent-pink)] hover:text-white"
+                      }`}
+                  onClick={() => {
+                      setActiveTab("tendencia");
+                      console.log(" Mudando para aba Tendência");
+                  }}
         >
           Tendência
         </button>
