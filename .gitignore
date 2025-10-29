@@ -94,3 +94,5 @@ src/web/out/
 src/web/build/
 src/web/.env
 src/web/.env.*
+/src/backend/CriptoGrid_BackfillWorker/bin/Debug/net8.0
+/src/backend/CriptoGrid_BackfillWorker/obj/Debug/net8.0

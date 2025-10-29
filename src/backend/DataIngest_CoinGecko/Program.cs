@@ -1,59 +1,56 @@
 using MongoDB.Driver;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection; 
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using System;
+using DataIngest_CoinGecko.Models;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-builder.Configuration.AddUserSecrets<Worker>();
-builder.Services.AddHttpClient();
+builder.Configuration
+    .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+    .AddUserSecrets<Worker>(optional: true)
+    .AddEnvironmentVariables();
 
-builder.Services.AddSingleton<IMongoClient>(s =>
+builder.Services.AddHttpClient("CoinGecko", (sp, client) =>
 {
-    var config = s.GetRequiredService<IConfiguration>();
+    var config = sp.GetRequiredService<IConfiguration>();
+    var apiKey = config.GetValue<string>("CoinGecko:ApiKey");
 
-    var uriTemplate = config.GetValue<string>("MongoDB:ConnectionStringTemplate");
-    var username = config.GetValue<string>("MongoDBCredentials:Username");
-    var password = config.GetValue<string>("MongoDBCredentials:Password");
-
-    if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
-    {
-        throw new InvalidOperationException("Credenciais do MongoDB não encontradas.");
-    }
-
-    var finalConnectionString = uriTemplate;
-        //!
-       // .Replace("{user}", username)
-       // .Replace("{pass}", password);
-
-    return new MongoClient(finalConnectionString);
-});
-
-builder.Services.AddSingleton(s =>
-{
-    var client = s.GetRequiredService<IMongoClient>(); // Pega o cliente registrado acima
-    var config = s.GetRequiredService<IConfiguration>();
-
-    // Leitura do nome da BD
-    var databaseName = config.GetValue<string>("MongoDB:DatabaseName") ?? "CriptoGrid";
-
-    return client.GetDatabase(databaseName);
+    if (!string.IsNullOrEmpty(apiKey))
+        client.DefaultRequestHeaders.Add("x-cg-demo-api-key", apiKey);
 });
 
 
-// 4. REGISTRO 3: IMongoCollection<CoinData>
-// Depende do IMongoDatabase. Agora ele está DISPONÍVEL!
-builder.Services.AddSingleton(s =>
+builder.Services.AddSingleton<IMongoClient>(sp =>
 {
-    var database = s.GetRequiredService<IMongoDatabase>(); // Pega o database registrado acima
-    var config = s.GetRequiredService<IConfiguration>();
+    var config = sp.GetRequiredService<IConfiguration>();
+    var connectionString = config.GetValue<string>("CriptoGridDatabase:ConnectionString");
 
-    var collectionName = config.GetValue<string>("MongoDB:CollectionName") ?? "CoinData";
+    if (string.IsNullOrEmpty(connectionString))
+        throw new InvalidOperationException("ConnectionString do MongoDB não encontrada em CriptoGridDatabase.");
 
-    return database.GetCollection<CoinData>(collectionName);
+    return new MongoClient(connectionString);
 });
 
+builder.Services.AddSingleton(sp =>
+{
+    var client = sp.GetRequiredService<IMongoClient>();
+    var config = sp.GetRequiredService<IConfiguration>();
+    var dbName = config.GetValue<string>("CriptoGridDatabase:DataBaseName") ?? "CriptoGrid";
 
-// 5. Adiciona o Worker
+    return client.GetDatabase(dbName);
+});
+
+builder.Services.AddSingleton(sp =>
+{
+    var db = sp.GetRequiredService<IMongoDatabase>();
+    var config = sp.GetRequiredService<IConfiguration>();
+    var collectionName = config.GetValue<string>("CriptoGridDatabase:CoinDataCollectionName") ?? "CoinData";
+
+    return db.GetCollection<CoinData>(collectionName);
+});
+
 builder.Services.AddHostedService<Worker>();
 
 var host = builder.Build();
