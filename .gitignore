@@ -33,12 +33,11 @@ coverage/
 *.sln.docstates
 **.vsidx
 
-
+# Artefatos de build locais
 .bin/
 .Debug/
 .net8.0/
 **.dll
-
 .obj/
 
 # Visual Studio Code
@@ -76,17 +75,23 @@ logs/
 *.pid.lock
 
 # ===============================
-#  Backend (ex: Express, NestJS)
+#  Backend (Workers .NET / Node)
 # ===============================
 src/backend/**/*.tsbuildinfo
-src/backend/DataIngest_CoinGecko/obj/
 src/backend/coverage/
 src/backend/dist/
 src/backend/.env
 src/backend/.env.*
 
+# Ignorar binários e builds de TODOS os workers .NET
+src/backend/**/bin/
+src/backend/**/obj/
+src/backend/**/out/
+src/backend/**/publish/
+src/backend/**/artifacts/
+
 # ===============================
-#  Frontend (ex: React, Next.js)
+#  Frontend (React / Vite / Next.js)
 # ===============================
 src/web/node_modules/
 src/web/.next/
@@ -94,5 +99,12 @@ src/web/out/
 src/web/build/
 src/web/.env
 src/web/.env.*
-/src/backend/CriptoGrid_BackfillWorker/bin/Debug/net8.0
-/src/backend/CriptoGrid_BackfillWorker/obj/Debug/net8.0
+
+# ===============================
+#  Específicos do CriptoGrid (opcional)
+# ===============================
+# Checkpoints e logs locais
+src/backend/**/checkpoints/
+src/backend/**/logs/
+*.checkpoint.json
+*.history.json
