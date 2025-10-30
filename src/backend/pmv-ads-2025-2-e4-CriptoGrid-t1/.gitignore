@@ -85,6 +85,8 @@ src/backend/dist/
 src/backend/.env
 src/backend/.env.*
 
+# teste de pull
+
 # ===============================
 #  Frontend (ex: React, Next.js)
 # ===============================
