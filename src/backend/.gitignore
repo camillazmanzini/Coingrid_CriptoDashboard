@@ -67,7 +67,7 @@ Desktop.ini
 .nfs*
 
 # ===============================
-#  Logs e tempor·rios
+#  Logs e tempor√°rios
 # ===============================
 *.log
 logs/
@@ -84,6 +84,8 @@ src/backend/coverage/
 src/backend/dist/
 src/backend/.env
 src/backend/.env.*
+
+# teste de pull
 
 # ===============================
 #  Frontend (ex: React, Next.js)
