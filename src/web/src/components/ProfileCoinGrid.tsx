@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { CoinData } from "@/types/coin";
 import { getCoins } from "@/api/api";
+import Pagination from "@/components/Pagination";
 
 type CoinListProps = {
     
@@ -143,65 +144,44 @@ export default function ProfileCoinGrid({ coins: initialCoins }: CoinListProps) 
                 </div>
             </div>
 
-            <div className="Grid">
-                {visibleCoins.map((coin) => {
-                    const coinId = (coin as any).coin_id ?? coin.id ?? "";
-                    if (!coinId) return null;
+            <Pagination
+                items={coins}
+                itemsPerPage={itemsPerPage}
+                renderItems={(visibleCoins) => (
+                    <div className="Grid">
+                        {visibleCoins.map((coin) => {
+                            const coinId = (coin as any).coin_id ?? coin.id ?? "";
+                            if (!coinId) return null;
 
-                    return (
-                        <Link to={`/coin/${coinId}`} className="nav-btn home-inline" key={coinId}>
-                            <ul>
-                                <li className="gridItem">
-                                    <img
-                                        src={coin.image}
-                                        alt={coin.name}
-                                        width={24}
-                                        style={{ verticalAlign: "middle", marginRight: 5 }}
-                                    />
-                                    <strong>{coin.name}</strong> <span> ({coin.symbol}) </span>
-                                    <span> $
-                                        {coin.current_price?.toFixed(2)}
-                                    </span>
-                                    <span>
-                                        {coin.price_change_percentage_24h}%
-                                    </span>
-                                    <span>
-                                        {coin.total_volume?.toLocaleString()} 
-                                    </span>
-                                    
-                                </li>
-                            </ul>
-                        </Link>
-                    );
-                })}
-            </div>
+                            return (
+                                <Link to={`/coin/${coinId}`} className="nav-btn home-inline" key={coinId}>
+                                    <ul>
+                                        <li className="gridItem">
+                                            <img
+                                                src={coin.image}
+                                                alt={coin.name}
+                                                width={24}
+                                                style={{ verticalAlign: "middle", marginRight: 5 }}
+                                            />
+                                            <strong>{coin.name}</strong> <span> ({coin.symbol}) </span>
+                                            <span> $
+                                                {coin.current_price?.toFixed(2)}
+                                            </span>
+                                            <span>
+                                                {coin.price_change_percentage_24h}%
+                                            </span>
+                                            <span>
+                                                {coin.total_volume?.toLocaleString()}
+                                            </span>
 
-            <div className="pagination">
-                <button
-                    disabled={currentPage === 1}
-                    onClick={() => handlePageChange(currentPage - 1)}
-                >
-                    ◀
-                </button>
-
-                {Array.from({ length: totalPages }, (_, i) => (
-                    <button
-                        key={i + 1}
-                        className={currentPage === i + 1 ? "active" : ""}
-                        onClick={() => handlePageChange(i + 1)}
-                    >
-                        {i + 1}
-                    </button>
-                ))}
-
-                <button
-                    disabled={currentPage === totalPages}
-                    onClick={() => handlePageChange(currentPage + 1)}
-                >
-                    ▶
-                </button>
-            </div>
-
+                                        </li>
+                                    </ul>
+                                </Link>
+                            );
+                        })}
+                    </div>
+                )}
+               />
             <aside>
                 <div className="GridLeft">
                     <button className="side-btn"> Filtros </button>
