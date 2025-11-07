@@ -6,7 +6,7 @@ import CoinScreenPlaceholder from "../components/CoinScreenPlaceholder";
 import FiltroData_Grafico from "../components/FiltroData_Grafico";
 import { getCoinHistory } from "../api/api";
 import type { CoinData } from "../types/Coin";
-import "@/styles/global.css";
+import "../styles/global.css";
 
 export default function CoinScreen() {
   const { id } = useParams<{ id?: string }>();

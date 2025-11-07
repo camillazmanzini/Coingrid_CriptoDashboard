@@ -1,5 +1,5 @@
-import type { CoinData } from "@/types/coin";
-import FiltroData_Grafico from "@components/FiltroData_Grafico";
+import type { CoinData } from "../types/Coin";
+
 
 interface Props {
   coin: CoinData;
@@ -13,7 +13,7 @@ export default function CoinScreenPlaceholder({ coin }: Props) {
     >
       {/* Filtro de histórico */}
       <div className="w-full mb-6">
-        <FiltroData_Grafico coinId={coin.id ?? "bitcoin"} />
+       
       </div>
 
       <p className="text-gray-500 mb-2 italic">Dashboard em construção...</p>

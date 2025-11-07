@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Search, User } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
-import { getCoins } from "@/api/api";
-import type { CoinData } from "@/types/coin";
-import logo from "@assets/logo.svg";
+//import { Link, useNavigate } from "react-router-dom";
+import { getCoins } from "../api/api";
+import type { CoinData } from "../types/Coin";
+
 import "../styles/global.css";
 import "../styles/Header.css";
 
 export default function Header() {
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
 
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<CoinData[]>([]);
@@ -57,7 +57,7 @@ export default function Header() {
     if (!id) return;
     setQuery("");
     setShowDropdown(false);
-    navigate(`/coin/${id}`);
+    //navigate(`/coin/${id}`);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -70,12 +70,12 @@ export default function Header() {
   return (
     <header className="header">
       <div className="header-left">
-        <img src={logo} alt="Logo" className="logo" />
+              { /* <img src={logo} alt="Logo" className="logo"/> */}
         <h1 className="app-name">CriptoGrid</h1>
 
-        <Link to="/" className="nav-btn home-inline">
-          <span>Home</span>
-        </Link>
+              {/* <Link to="/" className="nav-btn home-inline">
+                  <span>Home</span>
+              </Link> */}
       </div>
 
       <nav className="header-right">
@@ -149,10 +149,10 @@ export default function Header() {
           )}
         </div>
 
-        <Link to="/perfil" className="nav-btn">
+              {/* <Link to="/perfil" className="nav-btn">
           <User size={22} />
           <span>Perfil</span>
-        </Link>
+              </Link> */}
       </nav>
     </header>
   );

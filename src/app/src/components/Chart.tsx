@@ -1,5 +1,5 @@
 import React from "react";
-import type { OHLCData } from "@/types/coin";
+import type { OHLCData } from "../types/Coin";
 
 /**
  * Chart.tsx

@@ -117,17 +117,6 @@ main {
     cursor: pointer;
  }
 
-.filter-clear {
-    font-family: var(--font-hx);
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
-    padding: 0.5rem 0.8rem;
-    border-radius: 6px;
-    width: 180px;
-    transition: 0.3s;
-}
-
 @media (max-width: 768px) {
     .filter-bar {
         flex-direction: column;
