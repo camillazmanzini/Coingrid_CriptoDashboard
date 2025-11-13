@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { CoinData } from "@/types/coin";
 import { getCoins } from "@/api/api";
+import Pagination from "@/components/Pagination";
 
 type CoinListProps = {
     
@@ -16,6 +17,25 @@ export default function ProfileCoinGrid({ coins: initialCoins }: CoinListProps) 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [order, setOrder] = useState<"asc" | "desc">("desc");
+    const [sortField, setSortField] = useState<string>("price");
+    const [dropdownOpen, setDropdownOpen] = useState(false);
+
+
+    const itemsPerPage = 7; 
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const totalPages = Math.ceil(coins.length / itemsPerPage);
+
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const visibleCoins = coins.slice(startIndex, endIndex);
+
+    const handlePageChange = (page: number) => {
+        if (page >= 1 && page <= totalPages) {
+            setCurrentPage(page);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    }
 
     //chama a api
     useEffect(() => {
@@ -34,98 +54,138 @@ export default function ProfileCoinGrid({ coins: initialCoins }: CoinListProps) 
         fetchCoins();
     }, []);
 
-    function toggleOrder() {
-        setOrder(order === "asc" ? "desc" : "asc");
-    }
-
-    function sortByName() {
+    function sortCoins(field: string, direction = order) {
         const sorted = [...coins].sort((a, b) => {
-            return order === "asc"
-                ? a.name.localeCompare(b.name)
-                : b.name.localeCompare(a.name);
+            let aValue: number | string = 0;
+            let bValue: number | string = 0;
+
+            switch (field) {
+                case "name":
+                    aValue = a.name;
+                    bValue = b.name;
+                    break;
+                case "volume":
+                    aValue = a.total_volume ?? 0;
+                    bValue = b.total_volume ?? 0;
+                    break;
+                case "marketCap":
+                    aValue = a.market_cap ?? 0;
+                    bValue = b.market_cap ?? 0;
+                    break;
+                case "price":
+                default:
+                    aValue = a.current_price ?? 0;
+                    bValue = b.current_price ?? 0;
+            }
+
+            if (typeof aValue === "string" && typeof bValue === "string") {
+                return direction === "asc"
+                    ? aValue.localeCompare(bValue)
+                    : bValue.localeCompare(aValue);
+            } else {
+                return direction === "asc"
+                    ? (aValue as number) - (bValue as number)
+                    : (bValue as number) - (aValue as number);
+            }
         });
+
         setCoins(sorted);
+        setSortField(field);
     }
 
-    function sortByPrice() {
-        const sorted = [...coins].sort((a, b) => {
-            const priceA = a.current_price ?? 0;
-            const priceB = b.current_price ?? 0;
-            return order === "asc" ? priceA - priceB : priceB - priceA;
-        });
-        setCoins(sorted);
+    function changeOrder(newOrder: "asc" | "desc") {
+        setOrder(newOrder);
+        sortCoins(sortField, newOrder);
+        setDropdownOpen(false);
     }
-
-    function sortByVolume() {
-        const sorted = [...coins].sort((a, b) => {
-            const volA = a.total_volume ?? 0;
-            const volB = b.total_volume ?? 0;
-            return order === "asc" ? volA - volB : volB - volA;
-        });
-        setCoins(sorted);
-    }
-
-    function sortByChange24h() {
-        const sorted = [...coins].sort((a, b) => {
-            const changeA = a.price_change_percentage_24h ?? 0;
-            const changeB = b.price_change_percentage_24h ?? 0;
-            return order === "asc" ? changeA - changeB : changeB - changeA;
-        });
-        setCoins(sorted);
-    }
-
 
     if (loading) return <p>Carregando moedas...</p>;
     if (error) return <p>{error}</p>;
 
     return (
         <div>
+            <h3>Ordenar por:</h3>
             <div className="GridTop">
-                <h3>Ordenar por:</h3>
-                <button className="btn" onClick={ sortByPrice }> Price </button>
-                <button className="btn" onClick={sortByName}> Alphabetic </button>
-                <button className="btn" onClick={sortByVolume}> Volume </button>
-                <button className="btn" onClick={sortByChange24h}> Market cap </button>
-                <button className="btn" onClick={toggleOrder}> Ordem </button>
-                   <div className="dropDownContent">
-                        Ordem: {order === "asc" ? "⬆️ Crescente" : "⬇️ Decrescente"}
-                   </div>
                 
-                <div className="addBtn">
-                    <h3> Adicionar Moeda </h3>
-                    <button> + </button>
+                <button className="btn" onClick={() => sortCoins("price")}> Price </button>
+                <button className="btn" onClick={() => sortCoins("name")}> Alphabetic </button>
+                <button className="btn" onClick={() => sortCoins("volume")}> Volume </button>
+                <button className="btn" onClick={() => sortCoins("MarketCap")}> Market cap </button>
+                <div className="dropDown">
+                    <button
+                        className="btn"
+                        onClick={() => setDropdownOpen(!dropdownOpen)}
+                    >
+                        Order:  {order === "asc" ? "⬆️ Crescente" : "⬇️ Decrescente"}
+                    </button>
+
+                    {dropdownOpen && (
+                        <div className="dropDownContent">
+                            <button
+                                className="btn"
+                                onClick={() => changeOrder("asc")}
+                            >
+                                ⬆️ Crescente
+                            </button>
+                            <button
+                                className="btn"
+                                onClick={() => changeOrder("desc")}
+                            >
+                                ⬇️ Decrescente
+                            </button>
+                        </div>
+                    )}
+                </div>
+
+                
+                <div className="addBtnDiv">
+                    <h3> Adicionar moeda: </h3>
+                    <button className="addBtn"> <span className="plus"> + </span> </button>
                 </div>
             </div>
 
-            <div className="Grid">
-                {coins.map((coin) => {
-                    const coinId = (coin as any).coin_id ?? coin.id ?? "";
-                    if (!coinId) return null;
+            <Pagination
+                items={coins}
+                itemsPerPage={itemsPerPage}
+                renderItems={(visibleCoins) => (
+                    <div className="Grid">
+                        {visibleCoins.map((coin) => {
+                            const coinId = (coin as any).coin_id ?? coin.id ?? "";
+                            if (!coinId) return null;
 
-                    return (
-                        <Link to={`/coin/${coinId}`} className="nav-btn home-inline" key={coinId}>
-                            <ul>
-                                <li>
-                                    <img
-                                        src={coin.image}
-                                        alt={coin.name}
-                                        width={24}
-                                        style={{ verticalAlign: "middle", marginRight: 5 }}
-                                    />
-                                    <strong>{coin.name}</strong> ({coin.symbol}) — $
-                                    {coin.current_price?.toFixed(2)} — {coin.price_change_percentage_24h}% —{" "}
-                                    {coin.total_volume?.toLocaleString()}
-                                </li>
-                            </ul>
-                        </Link>
-                    );
-                })}
-            </div>
+                            return (
+                                <Link to={`/coin/${coinId}`} className="nav-btn home-inline" key={coinId}>
+                                    <ul>
+                                        <li className="gridItem">
+                                            <img
+                                                src={coin.image}
+                                                alt={coin.name}
+                                                width={24}
+                                                style={{ verticalAlign: "middle", marginRight: 5 }}
+                                            />
+                                            <strong>{coin.name}</strong> <span> ({coin.symbol}) </span>
+                                            <span> $
+                                                {coin.current_price?.toFixed(2)}
+                                            </span>
+                                            <span>
+                                                {coin.price_change_percentage_24h}%
+                                            </span>
+                                            <span>
+                                                {coin.total_volume?.toLocaleString()}
+                                            </span>
 
+                                        </li>
+                                    </ul>
+                                </Link>
+                            );
+                        })}
+                    </div>
+                )}
+               />
             <aside>
                 <div className="GridLeft">
-                    <button> Filtros </button>
-                    <button> Recomendados </button>
+                    <button className="side-btn"> Filtros </button>
+                    <button className="side-btn"> Recomendados </button>
                 </div>
             </aside>
         </div>

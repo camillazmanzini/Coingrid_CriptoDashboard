@@ -1,18 +1,18 @@
 import "../styles/Footer.css";
+import { View, Button, TouchableOpacity, Text, Linking } from "react-native";
 
 export default function Footer() {
-  return (
-    <footer className="footer">
-      <p className="attribution">
-        Dados fornecidos por{" "}
-        <a
-          href="https://www.coingecko.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          CoinGecko
-        </a>
-      </p>
-    </footer>
-  );
+    return (
+        <View >
+            <Text>
+                Dados fornecidos por{" "}
+                <Text
+                    
+                    onPress={() => Linking.openURL("https://www.coingecko.com/")}
+                >
+                    CoinGecko
+                </Text>
+            </Text>
+        </View>
+    );
 }

@@ -3,8 +3,8 @@ import "../styles/Header.css";
 import "../styles/Profile.css";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import type { CoinData } from "@/types/coin";
-import { getCoins } from "@/api/api";
+import type { CoinData } from "../types/Coin";
+import { getCoins } from "../api/api";
 
 type CoinListProps = {
     

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { getCoinHistory } from "@/api/api";
-import type { OHLCData } from "@/types/coin";
+import { getCoinHistory } from "../api/api";
+import type { OHLCData } from "../types/Coin";
 
 interface FiltroDataGraficoProps {
   coinId: string;
