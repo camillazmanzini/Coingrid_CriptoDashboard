@@ -1,159 +1,75 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Search, User } from "lucide-react";
-//import { Link, useNavigate } from "react-router-dom";
-import { getCoins } from "../api/api";
-import type { CoinData } from "../types/Coin";
-
-import "../styles/global.css";
-import "../styles/Header.css";
+import React from "react";
+import {
+  SafeAreaView,
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Image,
+  Platform,
+  StatusBar,
+} from "react-native";
+import { User } from "lucide-react-native";
+import { useNavigation } from "@react-navigation/native";
 
 export default function Header() {
-  //const navigate = useNavigate();
-
-  const [query, setQuery] = useState("");
-  const [suggestions, setSuggestions] = useState<CoinData[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [showDropdown, setShowDropdown] = useState(false);
-  const searchRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const fetchCoins = async () => {
-      const q = query.trim();
-      if (q.length < 2) {
-        setSuggestions([]);
-        return;
-      }
-
-      setLoading(true);
-      try {
-        const coins = await getCoins();
-        const filtered = coins
-          .filter((c) => c.name.toLowerCase().includes(q.toLowerCase()))
-          .slice(0, 4);
-        setSuggestions(filtered);
-        setShowDropdown(true);
-      } catch (err) {
-        console.error("❌ Erro ao buscar moedas:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    const delay = setTimeout(fetchCoins, 300);
-    return () => clearTimeout(delay);
-  }, [query]);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
-        setShowDropdown(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const handleSelect = (id?: string) => {
-    if (!id) return;
-    setQuery("");
-    setShowDropdown(false);
-    //navigate(`/coin/${id}`);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (suggestions.length > 0 && suggestions[0].id) {
-      handleSelect(suggestions[0].id);
-    }
-  };
+  const navigation = useNavigation<any>();
 
   return (
-    <header className="header">
-      <div className="header-left">
-              { /* <img src={logo} alt="Logo" className="logo"/> */}
-        <h1 className="app-name">CriptoGrid</h1>
+    <SafeAreaView style={styles.safe}>
+      <View style={styles.header}>
+        <View style={styles.side} />
 
-              {/* <Link to="/" className="nav-btn home-inline">
-                  <span>Home</span>
-              </Link> */}
-      </div>
+        <View style={styles.center}>
+          <Image source={require("../assets/logo.png")} style={styles.logo} />
+          <Text style={styles.title}>CriptoGrid</Text>
+        </View>
 
-      <nav className="header-right">
-        <div ref={searchRef} className="search-bar" style={{ position: "relative" }}>
-          <Search size={20} className="search-icon" />
-
-          <form onSubmit={handleSubmit} className="w-full">
-            <input
-              type="text"
-              placeholder="Procure uma coin"
-              className="search-input"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onFocus={() => setShowDropdown(true)}
-            />
-          </form>
-
-          {showDropdown && (loading || suggestions.length > 0) && (
-            <ul
-              className="dropdown-list"
-              style={{
-                position: "absolute",
-                top: "100%",
-                left: 0,
-                right: 0,
-                background: "rgba(255, 255, 255, 0.08)",
-                backdropFilter: "blur(10px)",
-                borderRadius: "0 0 8px 8px",
-                boxShadow: "0 6px 24px rgba(0,0,0,0.4)",
-                overflow: "hidden",
-                zIndex: 100,
-              }}
-            >
-              {loading ? (
-                <li
-                  style={{
-                    padding: "10px 14px",
-                    color: "var(--muted)",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "1rem",
-                  }}
-                >
-                  Carregando...
-                </li>
-              ) : (
-                suggestions.map((coin) => (
-                  <li
-                    key={coin.id}
-                    onClick={() => handleSelect(coin.id)}
-                    style={{
-                      padding: "10px 14px",
-                      color: "var(--text)",
-                      fontFamily: "var(--font-body)",
-                      fontSize: "1rem",
-                      cursor: "pointer",
-                      transition: "background 0.2s ease-in-out, color 0.2s",
-                    }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.background =
-                        "color-mix(in oklab, var(--accent-pink) 18%, transparent)")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.background = "transparent")
-                    }
-                  >
-                    {coin.name}
-                  </li>
-                ))
-              )}
-            </ul>
-          )}
-        </div>
-
-              {/* <Link to="/perfil" className="nav-btn">
-          <User size={22} />
-          <span>Perfil</span>
-              </Link> */}
-      </nav>
-    </header>
+        <TouchableOpacity
+          style={styles.side}
+          onPress={() => navigation.navigate("Profile")}
+        >
+          <User color="#fff" size={26} />
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
   );
 }
+
+const STATUS_BAR_HEIGHT =
+  Platform.OS === "android" ? StatusBar.currentHeight || 24 : 24;
+
+const styles = StyleSheet.create({
+  safe: {
+    backgroundColor: "#000",
+  },
+  header: {
+    width: "100%",
+    paddingTop: STATUS_BAR_HEIGHT,
+    paddingHorizontal: 20,
+    paddingBottom: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: "#000",
+  },
+  center: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  side: {
+    width: 32,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  logo: {
+    width: 42,
+    height: 42,
+    marginRight: 8,
+  },
+  title: {
+    color: "#fff",
+    fontSize: 22,
+    fontWeight: "700",
+  },
+});

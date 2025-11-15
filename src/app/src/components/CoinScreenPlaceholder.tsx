@@ -11,7 +11,6 @@ export default function CoinScreenPlaceholder({ coin }: Props) {
       className="w-full max-w-6xl min-h-[400px] flex flex-col items-center justify-start 
                  border border-dashed border-gray-700 rounded-2xl bg-gray-900/40 p-6"
     >
-      {/* Filtro de histórico */}
       <div className="w-full mb-6">
        
       </div>
