@@ -1,6 +1,6 @@
 ﻿import type { CoinData } from "../types/Coin";
 
-const base = "http://localhost:5044" ?? "/api";
+const base = "http://camillamanzini-001-site1.ktempurl.com/api" ?? "/api";
 console.log("🌐 Base URL =", base);
 
 export async function getCoins(): Promise<CoinData[]> {
