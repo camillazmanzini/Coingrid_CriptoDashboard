@@ -22,7 +22,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/perfil" element={<Perfil />} />
         <Route path="/coin/:id" element={<CoinScreen />} />
-        <Route path="login" element={<Login/>} />
+        <Route path="/login" element={<Login/>} />
         <Route path="/register" element={<Register />} />
       </Routes>
     </BrowserRouter>
