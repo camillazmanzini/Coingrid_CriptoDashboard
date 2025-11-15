@@ -1,4 +1,148 @@
-﻿import "../styles/global.css";
+﻿import React, { useState } from "react";
+import { View, Text, Image, FlatList, TouchableOpacity, StyleSheet } from "react-native";
+
+type ProfileCoin = {
+  coin_id: string;
+  image: string;
+  name: string;
+  symbol: string;
+  currentPrice: number;
+  PriceChange24h: number;
+  totalVolume: number;
+};
+
+type Props = {
+  coins: ProfileCoin[];
+};
+
+export default function ProfileCoinGrid({ coins }: Props) {
+  const [data, setData] = useState(coins);
+  const [order, setOrder] = useState<"asc" | "desc">("desc");
+
+  function toggleOrder() {
+    setOrder(order === "asc" ? "desc" : "asc");
+  }
+
+  function sortBy(field: keyof ProfileCoin) {
+    const sorted = [...data].sort((a, b) => {
+      const aVal = a[field];
+      const bVal = b[field];
+
+      if (typeof aVal === "string" && typeof bVal === "string") {
+        return order === "asc"
+          ? aVal.localeCompare(bVal)
+          : bVal.localeCompare(aVal);
+      }
+
+      if (typeof aVal === "number" && typeof bVal === "number") {
+        return order === "asc" ? aVal - bVal : bVal - aVal;
+      }
+
+      return 0;
+    });
+
+    setData(sorted);
+  }
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.top}>
+        <Text style={styles.title}>Ordenar por:</Text>
+
+        <TouchableOpacity style={styles.btn} onPress={() => sortBy("currentPrice")}>
+          <Text style={styles.btnText}>Preço</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.btn} onPress={() => sortBy("name")}>
+          <Text style={styles.btnText}>Alfabética</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.btn} onPress={() => sortBy("totalVolume")}>
+          <Text style={styles.btnText}>Volume</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.btn} onPress={toggleOrder}>
+          <Text style={styles.btnText}>
+            {order === "asc" ? "⬆️" : "⬇️"}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <FlatList
+        data={data}
+        keyExtractor={(item) => item.coin_id}
+        contentContainerStyle={{ paddingBottom: 50 }}
+        renderItem={({ item }) => (
+          <View style={styles.card}>
+            <Image source={{ uri: item.image }} style={styles.img} />
+
+            <View>
+              <Text style={styles.name}>{item.name} ({item.symbol})</Text>
+              <Text style={styles.info}>💰 ${item.currentPrice.toFixed(2)}</Text>
+              <Text style={styles.info}>📊 {item.PriceChange24h}%</Text>
+              <Text style={styles.info}>📈 {item.totalVolume.toLocaleString()}</Text>
+            </View>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: "#000",
+    flex: 1,
+    padding: 16,
+  },
+  top: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    marginBottom: 10,
+  },
+  title: {
+    color: "#fff",
+    fontSize: 18,
+    width: "100%",
+  },
+  btn: {
+    backgroundColor: "#111",
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 6,
+  },
+  btnText: {
+    color: "#fff",
+  },
+  card: {
+    flexDirection: "row",
+    backgroundColor: "#111",
+    padding: 12,
+    marginBottom: 10,
+    borderRadius: 10,
+    alignItems: "center",
+    gap: 10,
+  },
+  img: {
+    width: 40,
+    height: 40,
+  },
+  name: {
+    color: "#fff",
+    fontSize: 16,
+  },
+  info: {
+    color: "#aaa",
+    fontSize: 14,
+  },
+});
+
+/*
+
+PARTE INACABADA DE OUTRO INTEGRANTE
+
+import "../styles/global.css";
 import "../styles/Header.css";
 import "../styles/Profile.css";
 import React, { useEffect, useState } from "react";
@@ -131,3 +275,4 @@ export default function ProfileCoinGrid({ coins: initialCoins }: CoinListProps) 
         </div>
     );
 }
+*/
