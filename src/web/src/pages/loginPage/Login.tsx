@@ -12,6 +12,7 @@ import {
   Button
 } from "@mui/material";
 import { GridLegacy as Grid } from '@mui/material';
+import logo from "@assets/logo.svg"
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -56,9 +57,9 @@ const handleLogin = () => {
             borderRadius: 3,
           }}
         >
-          <Avatar sx={{ m: 1, bgcolor: "#FF2BF7" }}>
-            <LockOutlined />
-          </Avatar>
+          <Avatar sx={{ m: 1, bgcolor: "#000000", width: 80, height: 80}}>
+            <img src={logo} alt="logo" style={{ width: 60, height: 60 }} />
+            </Avatar>
           <Typography variant="h5" sx={{color: "#FFFFFF", fontWeight: "bold"}}>Login</Typography>
           <Box sx={{ mt: 1, width: "100%" }}>
             <TextField

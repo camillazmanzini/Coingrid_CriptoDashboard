@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import { LockOutlined } from "@mui/icons-material";
 import { useState } from "react";
+import logo from "@assets/logo.svg";
 import { Link } from "react-router-dom";
 
 const Register = () => {
@@ -52,9 +53,9 @@ const Register = () => {
             borderRadius: 3,
           }}
         >
-          <Avatar sx={{ m: 1, bgcolor: "#FF2BF7" }}>
-            <LockOutlined />
-          </Avatar>
+           <Avatar sx={{ m: 1, bgcolor: "#000000", width: 80, height: 80}}>
+            <img src={logo} alt="logo" style={{ width: 60, height: 60 }} />
+            </Avatar>
           <Typography variant="h5" sx={{ color: "#FFFFFF", fontWeight: "bold"}}>Abra sua conta</Typography>
 
           <Box sx={{ mt: 3 }}>
