@@ -3,7 +3,7 @@ import { View, Text, ActivityIndicator, StyleSheet, Image, TouchableOpacity } fr
 import { RouteProp, useRoute, useNavigation } from "@react-navigation/native";
 import type { RootStackParamList } from "../Navigation/AppNavigator";
 import { getCoins } from "../api/api";
-import Header from "../components/Header";
+import HeaderCoin from "../components/HeaderCoin";
 
 type CoinScreenRouteProp = RouteProp<RootStackParamList, "Coin_Screen">;
 
@@ -42,11 +42,7 @@ export default function Coin_Screen() {
 
   return (
     <View style={styles.container}>
-      <Header />
-
-      <TouchableOpacity style={styles.back} onPress={() => navigation.goBack()}>
-        <Text style={{ color: "#00FFB2", fontSize: 18 }}>← Voltar</Text>
-      </TouchableOpacity>
+      <HeaderCoin />
 
       <View style={styles.coinHeader}>
         <Image source={{ uri: coin.image }} style={styles.image} />
