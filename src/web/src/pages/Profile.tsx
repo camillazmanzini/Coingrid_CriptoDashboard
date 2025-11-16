@@ -26,7 +26,7 @@ export default function Profile() {
   return (
     <>
       <Header />
-      <ProfileCoinGrid coins={coins}/>
+      <ProfileCoinGrid/>
       <Footer />
     </>
   );

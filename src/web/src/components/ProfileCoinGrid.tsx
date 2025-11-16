@@ -1,68 +1,41 @@
 ﻿import "../styles/global.css";
 import "../styles/Header.css";
 import "../styles/Profile.css";
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useFavorites } from "@/context/FavoritesContext";
 import type { CoinData } from "@/types/coin";
-import { getCoins } from "@/api/api";
 import Pagination from "@/components/Pagination";
 
 type CoinListProps = {
-    
     coins?: CoinData[];
 };
 
-export default function ProfileCoinGrid({ coins: initialCoins }: CoinListProps) {
-    const [coins, setCoins] = useState<CoinData[]>(initialCoins ?? []);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+export default function ProfileCoinGrid({ coins: allCoins = [] }: CoinListProps) {
+    const { favorites, toggleFavorite } = useFavorites();
+
     const [order, setOrder] = useState<"asc" | "desc">("desc");
     const [sortField, setSortField] = useState<string>("price");
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
-
-    const itemsPerPage = 7; 
+    // Paginação
+    const itemsPerPage = 7;
     const [currentPage, setCurrentPage] = useState(1);
 
-    const totalPages = Math.ceil(coins.length / itemsPerPage);
+    // Fonte de dados: diretamente os favoritos (array de CoinData) vindos do contexto
+    // Se você quiser usar `allCoins` para enriquecer os dados, podemos mesclar aqui.
+    const favoriteCoins: CoinData[] = favorites ?? [];
 
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const endIndex = startIndex + itemsPerPage;
-    const visibleCoins = coins.slice(startIndex, endIndex);
-
-    const handlePageChange = (page: number) => {
-        if (page >= 1 && page <= totalPages) {
-            setCurrentPage(page);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-    }
-
-    //chama a api
-    useEffect(() => {
-        async function fetchCoins() {
-            try {
-                const data = await getCoins();
-                setCoins(data);
-            } catch (err) {
-                console.error("Erro ao carregar moedas:", err);
-                setError("Erro ao carregar moedas.");
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        fetchCoins();
-    }, []);
-
-    function sortCoins(field: string, direction = order) {
-        const sorted = [...coins].sort((a, b) => {
+    // Função pura para ordenar a lista
+    function sortCoins(coins: CoinData[], field: string, direction: "asc" | "desc") {
+        return [...coins].sort((a, b) => {
             let aValue: number | string = 0;
             let bValue: number | string = 0;
 
             switch (field) {
                 case "name":
-                    aValue = a.name;
-                    bValue = b.name;
+                    aValue = a.name ?? "";
+                    bValue = b.name ?? "";
                     break;
                 case "volume":
                     aValue = a.total_volume ?? 0;
@@ -80,72 +53,57 @@ export default function ProfileCoinGrid({ coins: initialCoins }: CoinListProps) 
 
             if (typeof aValue === "string" && typeof bValue === "string") {
                 return direction === "asc"
-                    ? aValue.localeCompare(bValue)
-                    : bValue.localeCompare(aValue);
+                    ? (aValue as string).localeCompare(bValue as string)
+                    : (bValue as string).localeCompare(aValue as string);
             } else {
                 return direction === "asc"
                     ? (aValue as number) - (bValue as number)
                     : (bValue as number) - (aValue as number);
             }
         });
-
-        setCoins(sorted);
-        setSortField(field);
     }
 
-    function changeOrder(newOrder: "asc" | "desc") {
-        setOrder(newOrder);
-        sortCoins(sortField, newOrder);
-        setDropdownOpen(false);
+    const sortedCoins = useMemo(() => {
+        return sortCoins(favoriteCoins, sortField, order);
+    }, [favoriteCoins, sortField, order]);
+
+    if (!sortedCoins || sortedCoins.length === 0) {
+        return <p className="text-gray-300 text-center mt-10 text-lg">⭐ Nenhuma moeda adicionada aos favoritos.</p>;
     }
 
-    if (loading) return <p>Carregando moedas...</p>;
-    if (error) return <p>{error}</p>;
+    // handler de paginação (estado local)
+    const handlePageChange = (page: number) => {
+        setCurrentPage(page);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
     return (
         <div>
             <h3>Ordenar por:</h3>
+
             <div className="GridTop">
-                
-                <button className="btn" onClick={() => sortCoins("price")}> Price </button>
-                <button className="btn" onClick={() => sortCoins("name")}> Alphabetic </button>
-                <button className="btn" onClick={() => sortCoins("volume")}> Volume </button>
-                <button className="btn" onClick={() => sortCoins("MarketCap")}> Market cap </button>
+                <button className="btn" onClick={() => setSortField("price")}>Price</button>
+                <button className="btn" onClick={() => setSortField("name")}>Alphabetic</button>
+                <button className="btn" onClick={() => setSortField("volume")}>Volume</button>
+                <button className="btn" onClick={() => setSortField("marketCap")}>Market Cap</button>
+
                 <div className="dropDown">
-                    <button
-                        className="btn"
-                        onClick={() => setDropdownOpen(!dropdownOpen)}
-                    >
-                        Order:  {order === "asc" ? "⬆️ Crescente" : "⬇️ Decrescente"}
+                    <button className="btn" onClick={() => setDropdownOpen(!dropdownOpen)}>
+                        Order: {order === "asc" ? "⬆️ Crescente" : "⬇️ Decrescente"}
                     </button>
 
                     {dropdownOpen && (
                         <div className="dropDownContent">
-                            <button
-                                className="btn"
-                                onClick={() => changeOrder("asc")}
-                            >
-                                ⬆️ Crescente
-                            </button>
-                            <button
-                                className="btn"
-                                onClick={() => changeOrder("desc")}
-                            >
-                                ⬇️ Decrescente
-                            </button>
+                            <button className="btn" onClick={() => setOrder("asc")}>⬆️ Crescente</button>
+                            <button className="btn" onClick={() => setOrder("desc")}>⬇️ Decrescente</button>
                         </div>
                     )}
                 </div>
-
-                
-                <div className="addBtnDiv">
-                    <h3> Adicionar moeda: </h3>
-                    <button className="addBtn"> <span className="plus"> + </span> </button>
-                </div>
             </div>
 
+            {/* Paginação: usamos sortedCoins como fonte */}
             <Pagination
-                items={coins}
+                items={sortedCoins}
                 itemsPerPage={itemsPerPage}
                 renderItems={(visibleCoins) => (
                     <div className="Grid">
@@ -154,34 +112,42 @@ export default function ProfileCoinGrid({ coins: initialCoins }: CoinListProps) 
                             if (!coinId) return null;
 
                             return (
-                                <Link to={`/coin/${coinId}`} className="nav-btn home-inline" key={coinId}>
-                                    <ul>
-                                        <li className="gridItem">
-                                            <img
-                                                src={coin.image}
-                                                alt={coin.name}
-                                                width={24}
-                                                style={{ verticalAlign: "middle", marginRight: 5 }}
-                                            />
-                                            <strong>{coin.name}</strong> <span> ({coin.symbol}) </span>
-                                            <span> $
-                                                {coin.current_price?.toFixed(2)}
-                                            </span>
-                                            <span>
-                                                {coin.price_change_percentage_24h}%
-                                            </span>
-                                            <span>
-                                                {coin.total_volume?.toLocaleString()}
-                                            </span>
+                                <div
+                                    key={coinId}
+                                    className="gridItem"
+                                    style={{ display: "flex", alignItems: "center", gap: "10px" }}
+                                >
+                                    {/* Checkbox: passa o objeto coin para toggleFavorite */}
+                                    <input
+                                        type="checkbox"
+                                        checked={true}
+                                        onChange={() => toggleFavorite(coin)}
+                                    />
 
-                                        </li>
-                                    </ul>
-                                </Link>
+                                    {/* Link com sua estrutura e classes originais */}
+                                    <Link to={`/coin/${coinId}`} className="nav-btn home-inline" style={{ textDecoration: "none", color: "inherit", flex: 1 }}>
+                                        <ul>
+                                            <li className="gridItem">
+                                                <img
+                                                    src={coin.image}
+                                                    alt={coin.name}
+                                                    width={24}
+                                                    style={{ verticalAlign: "middle", marginRight: 5 }}
+                                                />
+                                                <strong>{coin.name}</strong> <span> ({coin.symbol}) </span>
+                                                <span> ${coin.current_price?.toFixed(2)} </span>
+                                                <span> {coin.price_change_percentage_24h}% </span>
+                                                <span> {coin.total_volume?.toLocaleString()} </span>
+                                            </li>
+                                        </ul>
+                                    </Link>
+                                </div>
                             );
                         })}
                     </div>
                 )}
-               />
+            />
+
             <aside>
                 <div className="GridLeft">
                     <button className="side-btn"> Filtros </button>

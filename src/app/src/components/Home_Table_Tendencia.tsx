@@ -3,6 +3,8 @@ import { View,Text,FlatList,Image,TouchableOpacity,ActivityIndicator,StyleSheet,
 import { getCoins } from "../api/api";
 import type { CoinData } from "../types/Coin";
 import type { Filters } from "../types/Filter";
+import Checkbox from "expo-checkbox";
+import { useFavorites } from "../Context/FavoritesContext";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../Navigation/AppNavigator';
@@ -20,6 +22,7 @@ export default function HomeTrendTable({coins, sortField }: Props) {
     type HomeScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
     const navigation = useNavigation<HomeScreenNavigationProp>();
 
+    const { favorites, toggleFavorite, isFavorite } = useFavorites();
 
     let processedCoins = [...coins];
 
@@ -51,6 +54,12 @@ export default function HomeTrendTable({coins, sortField }: Props) {
                 onPress={() => navigation.navigate("Coin_Screen", { coinId })}
             >
                 <View style={styles.coinRow}>
+                    <Checkbox
+                        value={coinId !== "" && isFavorite(coinId)}
+                        onValueChange={() => {
+                            if (coinId !== "") toggleFavorite(coinId);
+                        }}
+                    />
                     <Text style={styles.rank}>{item.market_cap_rank}</Text>
                     <Image
                         source={{ uri: item.image }}
@@ -119,7 +128,7 @@ export default function HomeTrendTable({coins, sortField }: Props) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#000",
+        backgroundColor: "0D1C3A",
         padding: 16,
     },
     loadingContainer: {
