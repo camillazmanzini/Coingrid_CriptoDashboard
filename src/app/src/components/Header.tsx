@@ -20,11 +20,12 @@ export default function Header() {
       <View style={styles.header}>
         <View style={styles.side} />
 
+        <TouchableOpacity onPress={() => navigation.navigate("Home")}> 
         <View style={styles.center}>
           <Image source={require("../assets/logo.png")} style={styles.logo} />
           <Text style={styles.title}>CriptoGrid</Text>
         </View>
-
+        </TouchableOpacity>
         <TouchableOpacity
           style={styles.side}
           onPress={() => navigation.navigate("Profile")}

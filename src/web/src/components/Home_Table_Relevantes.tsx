@@ -7,6 +7,7 @@ import { getCoins } from "@/api/api";
 import type { CoinData } from "@/types/coin";
 import type { Filters } from "@/types/filters";
 import Pagination from "@/components/Pagination";
+import { useFavorites } from "@/context/FavoritesContext";  
 
 interface Props {
     filters: Filters;
@@ -98,11 +99,19 @@ export default function HomeCoinTable({ filters }: Props) {
       {currentCoins.map((coin) => {
         // Sempre prioriza coin_id (backend usa esse campo)
         const coinId = (coin as any).coin_id ?? coin.id ?? "";
-        if (!coinId) return null;
+          if (!coinId) return null;
 
+          const { toggleFavorite, isFavorite } = useFavorites();
         console.log("➡️ Navegando para /coin/", coinId);
 
-        return (
+          return (
+            <>
+              <input
+              type="checkbox"
+              checked={isFavorite(coinId)}
+              onChange={() => toggleFavorite(coin)}
+              className="w-4 h-4 cursor-pointer"
+              />
           <Link
             to={`/coin/${coinId}`}
             className="nav-btn home-inline"
@@ -133,7 +142,8 @@ export default function HomeCoinTable({ filters }: Props) {
                 • {coin.market_cap?.toLocaleString("en-US")}
               </li>
             </ul>
-          </Link>
+             </Link>
+            </>
         );
       })}
       </div>
@@ -147,5 +157,7 @@ export default function HomeCoinTable({ filters }: Props) {
               />
           </div>
     </div>
-  );
+ 
+            );
+
 }

@@ -8,10 +8,12 @@ import {
   ActivityIndicator,
   StyleSheet,
 } from "react-native";
+import Checkbox from "expo-checkbox";
 import { getCoins } from "../api/api";
 import type { CoinData } from "../types/Coin";
 import type { Filters } from "../types/Filter";
 import { useNavigation } from "@react-navigation/native";
+import { useFavorites } from "../Context/FavoritesContext";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../Navigation/AppNavigator";
 
@@ -31,14 +33,22 @@ export default function HomeCoinTable({ coins }: Props) {
     const currentCoins = coins.slice(startIndex, startIndex + itemsPerPage);
 
 
+    const { isFavorite, toggleFavorite } = useFavorites();
+
   function renderCoin({ item }: { item: CoinData }) {
-    const coinId = item.id ?? "";
+    const coinId = item.id ?? item.coin_id ?? "";
     return (
       <TouchableOpacity
         style={styles.coinContainer}
         onPress={() => navigation.navigate("Coin_Screen", { coinId })}
       >
-        <View style={styles.coinRow}>
+         <View style={styles.coinRow}>
+           <Checkbox
+               value={coinId !== "" && isFavorite(coinId)}
+               onValueChange={() => {
+                    if (coinId !== "") toggleFavorite(coinId);
+               }}
+           />
           <Text style={styles.rank}>{item.market_cap_rank}</Text>
           <Image source={{ uri: item.image }} style={styles.coinImage} />
           <Text style={styles.name}>{item.name}</Text>
@@ -102,7 +112,7 @@ export default function HomeCoinTable({ coins }: Props) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#000",
+        backgroundColor: "0D1C3A",
         padding: 16,
     },
     loadingContainer: {
