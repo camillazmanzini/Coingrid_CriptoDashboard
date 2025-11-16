@@ -26,7 +26,7 @@ const handleLogin = () => {
 
   if (email === storedEmail && password === storedPassword) {
     alert("Login realizado com sucesso!");
-    window.location.href = "/";
+    window.location.href = "/perfil";
   } else {
     alert("E-mail ou senha incorretos.");
   }
