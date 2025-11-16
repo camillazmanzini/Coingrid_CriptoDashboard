@@ -1,161 +1,102 @@
-import React, { useEffect, useState, useMemo } from "react";
-import { View, Text, FlatList, Image, TouchableOpacity, StyleSheet, ActivityIndicator } from "react-native";
+import React, { useEffect, useState } from "react";
+import {
+  View,
+  Text,
+  FlatList,
+  Image,
+  TouchableOpacity,
+  ActivityIndicator,
+  StyleSheet,
+} from "react-native";
 import { getCoins } from "../api/api";
 import type { CoinData } from "../types/Coin";
 import type { Filters } from "../types/Filter";
+import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import type { RootStackParamList } from "../Navigation/AppNavigator";
 
 interface Props {
-    filters: Filters;
+    coins: CoinData[];
 }
 
-export default function HomeCoinTable({ filters }: Props) {
-    const [coins, setCoins] = useState<CoinData[]>([]);
-    const [loading, setLoading] = useState(true);
+export default function HomeCoinTable({ coins }: Props) {
+
+    const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
     const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 8;
+    const itemsPerPage = 10;
 
-
-    //pegando as moedas da api e aplicando um filtro para relevância
-    useEffect(() => {
-        const fetchCoins = async () => {
-            try {
-                const data = await getCoins();
-
-                const sorted = [...data].sort(
-                    (a, b) => (a.market_cap_rank ?? 9999) - (b.market_cap_rank ?? 9999)
-                );
-
-                setCoins(sorted);
-            } catch (error) {
-                console.error("? Erro ao carregar moedas:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchCoins();
-    }, []);
-
-    if (loading) {
-        return (
-            <View style={styles.loadingContainer}>
-                <ActivityIndicator size="large" color="#FFD700" />
-                <Text style={styles.loadingText}>Carregando moedas...</Text>
-            </View>
-        );
-    }
-
-    //filtro aqui
-
-    const filteredCoins = coins
-        .filter((coin) => {
-            const nameMatch = coin.name
-                .toLowerCase()
-                .includes(filters.name?.toLowerCase() ?? "");
-
-            const price = coin.current_price ?? 0;
-            const change24h = coin.price_change_percentage_24h ?? 0;
-
-            const priceMatch =
-                (!filters.minPrice || price >= parseFloat(filters.minPrice)) &&
-                (!filters.maxPrice || price <= parseFloat(filters.maxPrice));
-
-            const change24hMatch =
-                (!filters.min24h || change24h >= parseFloat(filters.min24h)) &&
-                (!filters.max24h || change24h <= parseFloat(filters.max24h));
-
-            return nameMatch && priceMatch && change24hMatch;
-        })
-        .sort((a, b) => {
-            const mult = filters.sortOrder === "asc" ? 1 : -1;
-            return mult * ((a.current_price ?? 0) - (b.current_price ?? 0));
-        });
-
-    const visibleCoins = filteredCoins.filter(
-        (c) => (c as any).coin_id || c.id || (c as any)._id
-    );
-
-    const totalPages = Math.ceil(visibleCoins.length / itemsPerPage);
+    const totalPages = Math.ceil(coins.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentCoins = visibleCoins.slice(startIndex, startIndex + itemsPerPage);
-
-    //renderizar a moeda 
-    const renderCoin = ({ item }: { item: CoinData }) => {
-        const coinId = (item as any).coin_id ?? item.id ?? "";
-        if (!coinId) return null;
+    const currentCoins = coins.slice(startIndex, startIndex + itemsPerPage);
 
 
-        return (
-
-            <TouchableOpacity
-                style={styles.coinContainer}
-                onPress={() => console.log("?? Navegando para", coinId)}
-            >
-                <View style={styles.coinRow}>
-                    <Text style={styles.rank}>{item.market_cap_rank}</Text>
-                    <Image
-                        source={{ uri: item.image }}
-                        style={styles.coinImage}
-                        resizeMode="contain"
-                    />
-                    <Text style={styles.name}>{item.name}</Text>
-                    <Text style={styles.symbol}>({item.symbol?.toUpperCase()})</Text>
-                </View>
-
-                <View style={styles.coinInfo}>
-                    <Text style={styles.price}>${item.current_price?.toFixed(2)}</Text>
-                    <Text
-                        style={[
-                            styles.change,
-                            {
-                                color:
-                                    (item.price_change_percentage_24h ?? 0) >= 0
-                                        ? "#4CAF50"
-                                        : "#F44336",
-                            },
-                        ]}
-                    >
-                        {item.price_change_percentage_24h?.toFixed(2)}%
-                    </Text>
-                    <Text style={styles.marketCap}>
-                        MCap: {item.market_cap?.toLocaleString("en-US")}
-                    </Text>
-                </View>
-            </TouchableOpacity>
-        );
-    };
-
-    //paginação
+  function renderCoin({ item }: { item: CoinData }) {
+    const coinId = item.id ?? "";
     return (
-        <View style={styles.container}>
-            <FlatList
-                data={currentCoins}
-                renderItem={renderCoin}
-                keyExtractor={(item, index) => (item.id ?? index).toString()}
-            />
-
-            <View style={styles.pagination}>
-                <TouchableOpacity
-                    onPress={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
-                    style={[styles.pageButton, currentPage === 1 && styles.disabled]}
-                >
-                    <Text style={styles.pageText}>Anterior</Text>
-                </TouchableOpacity>
-
-                <Text style={styles.pageIndicator}>
-                    Página {currentPage} / {totalPages}
-                </Text>
-
-                <TouchableOpacity
-                    onPress={() => currentPage < totalPages && setCurrentPage(currentPage + 1)}
-                    style={[styles.pageButton, currentPage === totalPages && styles.disabled]}
-                >
-                    <Text style={styles.pageText}>Próxima</Text>
-                </TouchableOpacity>
-            </View>
+      <TouchableOpacity
+        style={styles.coinContainer}
+        onPress={() => navigation.navigate("Coin_Screen", { coinId })}
+      >
+        <View style={styles.coinRow}>
+          <Text style={styles.rank}>{item.market_cap_rank}</Text>
+          <Image source={{ uri: item.image }} style={styles.coinImage} />
+          <Text style={styles.name}>{item.name}</Text>
+          <Text style={styles.symbol}>({item.symbol?.toUpperCase()})</Text>
         </View>
-    );
 
+        <View style={styles.coinInfo}>
+          <Text style={styles.price}>${item.current_price?.toFixed(2)}</Text>
+          <Text
+            style={[
+              styles.change,
+              {
+                color:
+                  (item.price_change_percentage_24h ?? 0) >= 0
+                    ? "#4CAF50"
+                    : "#F44336",
+              },
+            ]}
+          >
+            {item.price_change_percentage_24h?.toFixed(2)}%
+          </Text>
+          <Text style={styles.marketCap}>
+            MCap: {item.market_cap?.toLocaleString("en-US")}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={coins}
+        renderItem={renderCoin}
+        keyExtractor={(item, index) => `${item.id ?? index}`}
+      />
+
+     <View style={styles.pagination}>
+        <TouchableOpacity
+          onPress={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
+          style={[styles.pageButton, currentPage === 1 && styles.disabled]}
+        >
+          <Text style={styles.pageText}>Anterior</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.pageIndicator}>
+          {currentPage} / {totalPages}
+        </Text>
+
+        <TouchableOpacity
+          onPress={() => currentPage < totalPages && setCurrentPage(currentPage + 1)}
+          style={[styles.pageButton, currentPage === totalPages && styles.disabled]}
+        >
+          <Text style={styles.pageText}>Próxima</Text>
+        </TouchableOpacity>
+      </View>
+    </View >
+  );
 }
 
 const styles = StyleSheet.create({

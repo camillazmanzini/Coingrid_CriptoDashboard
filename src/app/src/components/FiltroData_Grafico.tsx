@@ -1,99 +1,93 @@
 import React, { useState } from "react";
+import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from "react-native";
 import { getCoinHistory } from "../api/api";
 import type { OHLCData } from "../types/Coin";
 
-interface FiltroDataGraficoProps {
+interface Props {
   coinId: string;
+  onDataLoaded: (data: OHLCData[], timeframe: string) => void; 
 }
 
-const FiltroData_Grafico: React.FC<FiltroDataGraficoProps> = ({ coinId }) => {
+export default function FiltroData_Grafico({ coinId, onDataLoaded }: Props) {
   const [timeframe, setTimeframe] = useState("7d");
   const [loading, setLoading] = useState(false);
-  const [data, setData] = useState<OHLCData[]>([]);
 
   const timeframes = ["24h", "7d", "30d", "3m", "1y"];
 
-  const handleSelect = async (selected: string) => {
+  const handleSelect = async (tf: string) => {
     if (loading) return;
-    setTimeframe(selected);
+
+    setTimeframe(tf);
     setLoading(true);
 
     try {
-      const result = await getCoinHistory(coinId, selected);
-      setData(result.flatMap((coin: any) => coin.ohlc || []));
-    } catch (error) {
-      console.error("❌ Erro ao buscar histórico:", error);
+      const result = await getCoinHistory(coinId, tf);
+      const candles = result.flatMap((coin: any) => coin.ohlc || []);
+
+      onDataLoaded(candles, tf);
+    } catch (e) {
+      console.error("Erro ao buscar candles:", e);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section className="w-full flex flex-col items-center mt-6">
-      <div
-        className="flex items-center justify-center rounded-full shadow-inner"
-        style={{
-          background: "var(--panel)",
-          padding: "6px",
-          gap: "4px",
-          fontFamily: "var(--font-body)", 
-        }}
-      >
+    <View style={styles.container}>
+      <View style={styles.buttonRow}>
         {timeframes.map((tf) => {
           const active = timeframe === tf;
           return (
-            <button
+            <TouchableOpacity
               key={tf}
-              onClick={() => handleSelect(tf)}
+              style={[styles.btn, active && styles.btnActive]}
+              onPress={() => handleSelect(tf)}
               disabled={loading}
-              className="transition-all duration-200"
-              style={{
-                color: active ? "#fff" : "var(--muted)",
-                background: active
-                  ? "color-mix(in oklab, var(--accent-pink) 18%, transparent)"
-                  : "transparent",
-                borderRadius: "999px",
-                padding: "8px 22px",
-                fontWeight: 600,
-                fontSize: "1rem",
-                letterSpacing: "0.02em",
-                textTransform: "uppercase",
-                transition: "all 0.2s ease-in-out",
-              }}
             >
-              {tf}
-            </button>
+              <Text style={[styles.btnText, active && styles.btnTextActive]}>
+                {tf}
+              </Text>
+            </TouchableOpacity>
           );
         })}
-      </div>
+      </View>
 
       {loading ? (
-        <p
-          className="mt-4 text-center animate-pulse"
-          style={{
-            color: "var(--muted)",
-            fontFamily: "var(--font-body)",
-          }}
-        >
-          ⏳ Carregando...
-        </p>
-      ) : data.length > 0 ? (
-        <p
-          className="mt-4 text-center text-sm"
-          style={{ color: "var(--muted)", fontFamily: "var(--font-body)" }}
-        >
-          {data.length} candles carregados ({timeframe})
-        </p>
+        <ActivityIndicator color="#fff" style={{ marginTop: 10 }} />
       ) : (
-        <p
-          className="mt-4 text-center text-sm"
-          style={{ color: "var(--muted)", fontFamily: "var(--font-body)" }}
-        >
-          Nenhum dado carregado ainda.
-        </p>
+        <Text style={styles.status}>Período selecionado: {timeframe}</Text>
       )}
-    </section>
+    </View>
   );
-};
+}
 
-export default FiltroData_Grafico;
+const styles = StyleSheet.create({
+  container: {
+    marginTop: 20,
+    alignItems: "center",
+  },
+  buttonRow: {
+    flexDirection: "row",
+    gap: 6,
+  },
+  btn: {
+    paddingVertical: 8,
+    paddingHorizontal: 20,
+    borderRadius: 50,
+    backgroundColor: "rgba(255,255,255,0.05)",
+  },
+  btnActive: {
+    backgroundColor: "#ff3b9d22",
+  },
+  btnText: {
+    color: "#888",
+    fontWeight: "600",
+  },
+  btnTextActive: {
+    color: "#fff",
+  },
+  status: {
+    color: "#aaa",
+    marginTop: 10,
+  },
+});

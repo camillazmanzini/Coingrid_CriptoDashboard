@@ -1,37 +1,45 @@
 {
   "expo": {
-    "name": "app",
-    "slug": "app",
+    "name": "CriptoGrid",
+    "slug": "cripto-grid",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "app",
-    "userInterfaceStyle": "automatic",
+
+    "icon": "./src/assets/logo.png",
+
+    "scheme": "cripto-grid",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
+
     "splash": {
-      "image": "./assets/images/splash-icon.png",
+      "image": "./src/assets/logo.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#000000"
     },
+
     "ios": {
       "supportsTablet": true
     },
+
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./src/assets/logo.png",
+        "backgroundColor": "#000000"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
+
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./src/assets/logo.png"
     },
+
     "plugins": [
       "expo-router"
     ],
+
     "experiments": {
       "typedRoutes": true
     }
