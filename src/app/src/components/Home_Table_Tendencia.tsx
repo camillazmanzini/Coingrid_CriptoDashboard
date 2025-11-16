@@ -3,82 +3,39 @@ import { View,Text,FlatList,Image,TouchableOpacity,ActivityIndicator,StyleSheet,
 import { getCoins } from "../api/api";
 import type { CoinData } from "../types/Coin";
 import type { Filters } from "../types/Filter";
+import Checkbox from "expo-checkbox";
+import { useFavorites } from "../Context/FavoritesContext";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../Navigation/AppNavigator';
 
 interface Props {
-    filters: Filters;
+    coins: CoinData[];
+    sortField: "default" | "price" | "alpha" | "volume" | "change24h";
 }
 
-export default function HomeTrendTable({ filters }: Props) {
-    const [coins, setCoins] = useState<CoinData[]>([]);
-    const [loading, setLoading] = useState(true);
+export default function HomeTrendTable({coins, sortField }: Props) {
+
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 8;
 
     type HomeScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
     const navigation = useNavigation<HomeScreenNavigationProp>();
 
-    useEffect(() => {
-        const fetchCoins = async () => {
-            try {
-                const data = await getCoins();
+    const { favorites, toggleFavorite, isFavorite } = useFavorites();
 
-                // 🔹 Ordena por variação percentual de preço (tendência)
-                const sorted = [...data].sort(
-                    (a, b) =>
-                        (b.price_change_percentage_24h ?? 0) -
-                        (a.price_change_percentage_24h ?? 0)
-                );
+    let processedCoins = [...coins];
 
-                setCoins(sorted);
-            } catch (error) {
-                console.error("❌ Erro ao carregar moedas:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchCoins();
-    }, []);
-
-    if (loading) {
-        return (
-            <View style={styles.loadingContainer}>
-                <ActivityIndicator size="large" color="#FFD700" />
-                <Text style={styles.loadingText}>Carregando tendências...</Text>
-            </View>
-        );
+    if (sortField === "default") {
+        processedCoins.sort((a, b) => {
+            const A = a.price_change_percentage_24h ?? 0;
+            const B = b.price_change_percentage_24h ?? 0;
+            return B - A;
+        });
     }
 
     //filtro
-    const filteredCoins = coins
-        .filter((coin) => {
-            const nameMatch = coin.name
-                .toLowerCase()
-                .includes(filters.name?.toLowerCase() ?? "");
-
-            const price = coin.current_price ?? 0;
-            const change24h = coin.price_change_percentage_24h ?? 0;
-
-            const priceMatch =
-                (!filters.minPrice || price >= parseFloat(filters.minPrice)) &&
-                (!filters.maxPrice || price <= parseFloat(filters.maxPrice));
-
-            const change24hMatch =
-                (!filters.min24h || change24h >= parseFloat(filters.min24h)) &&
-                (!filters.max24h || change24h <= parseFloat(filters.max24h));
-
-            return nameMatch && priceMatch && change24hMatch;
-        })
-        .sort((a, b) => {
-            // Mantém o sortOrder se o usuário tiver definido um
-            const mult = filters.sortOrder === "asc" ? 1 : -1;
-            return mult * ((a.price_change_percentage_24h ?? 0) - (b.price_change_percentage_24h ?? 0));
-        });
-
-    const visibleCoins = filteredCoins.filter(
+    const visibleCoins = processedCoins.filter(
         (c) => (c as any).coin_id || c.id || (c as any)._id
     );
 
@@ -97,6 +54,12 @@ export default function HomeTrendTable({ filters }: Props) {
                 onPress={() => navigation.navigate("Coin_Screen", { coinId })}
             >
                 <View style={styles.coinRow}>
+                    <Checkbox
+                        value={coinId !== "" && isFavorite(coinId)}
+                        onValueChange={() => {
+                            if (coinId !== "") toggleFavorite(coinId);
+                        }}
+                    />
                     <Text style={styles.rank}>{item.market_cap_rank}</Text>
                     <Image
                         source={{ uri: item.image }}
@@ -165,7 +128,7 @@ export default function HomeTrendTable({ filters }: Props) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#000",
+        backgroundColor: "0D1C3A",
         padding: 16,
     },
     loadingContainer: {

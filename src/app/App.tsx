@@ -1,6 +1,11 @@
 import React from "react";
-import  AppNavigator from "@/Navigation/AppNavigator";
+import { FavoritesProvider } from "src/Context/FavoritesContext";
+import AppNavigator from "src/Navigation/AppNavigator";
 
 export default function App() {
-    return <AppNavigator />;
+   return (
+    <FavoritesProvider> 
+       <AppNavigator/>
+    </FavoritesProvider> 
+  );
 }

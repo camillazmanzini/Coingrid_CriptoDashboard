@@ -8,50 +8,47 @@ import {
   ActivityIndicator,
   StyleSheet,
 } from "react-native";
+import Checkbox from "expo-checkbox";
 import { getCoins } from "../api/api";
 import type { CoinData } from "../types/Coin";
 import type { Filters } from "../types/Filter";
 import { useNavigation } from "@react-navigation/native";
+import { useFavorites } from "../Context/FavoritesContext";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../Navigation/AppNavigator";
 
 interface Props {
-  filters: Filters;
+    coins: CoinData[];
 }
 
-export default function HomeCoinTable({ filters }: Props) {
-  const [coins, setCoins] = useState<CoinData[]>([]);
-  const [loading, setLoading] = useState(true);
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+export default function HomeCoinTable({ coins }: Props) {
 
-  useEffect(() => {
-    const load = async () => {
-      const data = await getCoins();
-      const sorted = [...data].sort(
-        (a, b) => (a.market_cap_rank ?? 9999) - (b.market_cap_rank ?? 9999)
-      );
-      setCoins(sorted);
-      setLoading(false);
-    };
-    load();
-  }, []);
+    const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
-  if (loading)
-    return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#FFD700" />
-        <Text style={styles.loadingText}>Carregando...</Text>
-      </View>
-    );
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 10;
+
+    const totalPages = Math.ceil(coins.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const currentCoins = coins.slice(startIndex, startIndex + itemsPerPage);
+
+
+    const { isFavorite, toggleFavorite } = useFavorites();
 
   function renderCoin({ item }: { item: CoinData }) {
-    const coinId = item.id ?? "";
+    const coinId = item.id ?? item.coin_id ?? "";
     return (
       <TouchableOpacity
         style={styles.coinContainer}
         onPress={() => navigation.navigate("Coin_Screen", { coinId })}
       >
-        <View style={styles.coinRow}>
+         <View style={styles.coinRow}>
+           <Checkbox
+               value={coinId !== "" && isFavorite(coinId)}
+               onValueChange={() => {
+                    if (coinId !== "") toggleFavorite(coinId);
+               }}
+           />
           <Text style={styles.rank}>{item.market_cap_rank}</Text>
           <Image source={{ uri: item.image }} style={styles.coinImage} />
           <Text style={styles.name}>{item.name}</Text>
@@ -88,31 +85,107 @@ export default function HomeCoinTable({ filters }: Props) {
         renderItem={renderCoin}
         keyExtractor={(item, index) => `${item.id ?? index}`}
       />
-    </View>
+
+     <View style={styles.pagination}>
+        <TouchableOpacity
+          onPress={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
+          style={[styles.pageButton, currentPage === 1 && styles.disabled]}
+        >
+          <Text style={styles.pageText}>Anterior</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.pageIndicator}>
+          {currentPage} / {totalPages}
+        </Text>
+
+        <TouchableOpacity
+          onPress={() => currentPage < totalPages && setCurrentPage(currentPage + 1)}
+          style={[styles.pageButton, currentPage === totalPages && styles.disabled]}
+        >
+          <Text style={styles.pageText}>Próxima</Text>
+        </TouchableOpacity>
+      </View>
+    </View >
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, backgroundColor: "#000" },
-  loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center" },
-  loadingText: { color: "#fff", marginTop: 10 },
-  coinContainer: {
-    backgroundColor: "#1E1E1E",
-    borderRadius: 10,
-    padding: 12,
-    marginVertical: 6,
-  },
-  coinRow: { flexDirection: "row", alignItems: "center" },
-  coinImage: { width: 24, height: 24, marginHorizontal: 6 },
-  rank: { color: "#999", width: 30 },
-  name: { color: "#fff", fontWeight: "bold" },
-  symbol: { color: "#888" },
-  coinInfo: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 8,
-  },
-  price: { color: "#fff" },
-  change: { fontWeight: "bold" },
-  marketCap: { color: "#aaa", fontSize: 12 },
+    container: {
+        flex: 1,
+        backgroundColor: "0D1C3A",
+        padding: 16,
+    },
+    loadingContainer: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    loadingText: {
+        color: "#fff",
+        marginTop: 10,
+    },
+    coinContainer: {
+        backgroundColor: "#1E1E1E",
+        borderRadius: 10,
+        padding: 12,
+        marginVertical: 6,
+    },
+    coinRow: {
+        flexDirection: "row",
+        alignItems: "center",
+    },
+    coinInfo: {
+        marginTop: 8,
+        flexDirection: "row",
+        justifyContent: "space-between",
+    },
+    coinImage: {
+        width: 24,
+        height: 24,
+        marginHorizontal: 6,
+    },
+    rank: {
+        color: "#999",
+        width: 30,
+        textAlign: "right",
+    },
+    name: {
+        color: "#fff",
+        fontWeight: "bold",
+    },
+    symbol: {
+        color: "#888",
+        marginLeft: 4,
+    },
+    price: {
+        color: "#fff",
+    },
+    change: {
+        fontWeight: "bold",
+    },
+    marketCap: {
+        color: "#aaa",
+        fontSize: 12,
+    },
+    pagination: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginTop: 16,
+    },
+    pageButton: {
+        paddingVertical: 6,
+        paddingHorizontal: 12,
+        backgroundColor: "#333",
+        borderRadius: 6,
+    },
+    pageText: {
+        color: "#fff",
+    },
+    disabled: {
+        opacity: 0.4,
+    },
+    pageIndicator: {
+        color: "#fff",
+    },
 });
