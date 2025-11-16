@@ -1,141 +1,213 @@
-﻿import React, { useState } from "react";
+﻿import React, { useEffect, useState, useMemo } from "react";
 import { View, Text, Image, FlatList, TouchableOpacity, StyleSheet } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import type { StackNavigationProp } from "@react-navigation/stack";
+import type { RootStackParamList } from "../Navigation/AppNavigator";
+import { getCoins } from "../api/api";
+import { CoinData } from "@/types/Coin";
 
-type ProfileCoin = {
-  coin_id: string;
-  image: string;
-  name: string;
-  symbol: string;
-  currentPrice: number;
-  PriceChange24h: number;
-  totalVolume: number;
-};
+export default function ProfileCoinGrid() {
+    const [data, setData] = useState<CoinData[]>([]);
+    const [order, setOrder] = useState<"asc" | "desc">("desc");
 
-type Props = {
-  coins: ProfileCoin[];
-};
+    // 🔥 NOVO — paginação
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 12;
 
-export default function ProfileCoinGrid({ coins }: Props) {
-  const [data, setData] = useState(coins);
-  const [order, setOrder] = useState<"asc" | "desc">("desc");
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
-  function toggleOrder() {
-    setOrder(order === "asc" ? "desc" : "asc");
-  }
+    useEffect(() => {
+        const load = async () => {
+            try {
+                const list = await getCoins();
+                setData(list);
+            } catch (err) {
+                console.error("Erro ao carregar moedas:", err);
+            }
+        };
 
-  function sortBy(field: keyof ProfileCoin) {
-    const sorted = [...data].sort((a, b) => {
-      const aVal = a[field];
-      const bVal = b[field];
+        load();
+    }, []);
 
-      if (typeof aVal === "string" && typeof bVal === "string") {
-        return order === "asc"
-          ? aVal.localeCompare(bVal)
-          : bVal.localeCompare(aVal);
-      }
+    function toggleOrder() {
+        setOrder(order === "asc" ? "desc" : "asc");
+    }
 
-      if (typeof aVal === "number" && typeof bVal === "number") {
-        return order === "asc" ? aVal - bVal : bVal - aVal;
-      }
+    function sortBy(field: keyof CoinData) {
+        const sorted = [...data].sort((a, b) => {
+            const aVal = a[field];
+            const bVal = b[field];
 
-      return 0;
-    });
+            if (typeof aVal === "string" && typeof bVal === "string") {
+                return order === "asc"
+                    ? aVal.localeCompare(bVal)
+                    : bVal.localeCompare(aVal);
+            }
 
-    setData(sorted);
-  }
+            if (typeof aVal === "number" && typeof bVal === "number") {
+                return order === "asc" ? aVal - bVal : bVal - aVal;
+            }
 
-  return (
-    <View style={styles.container}>
-      <View style={styles.top}>
-        <Text style={styles.title}>Ordenar por:</Text>
+            return 0;
+        });
 
-        <TouchableOpacity style={styles.btn} onPress={() => sortBy("currentPrice")}>
-          <Text style={styles.btnText}>Preço</Text>
-        </TouchableOpacity>
+        setData(sorted);
+        setCurrentPage(1); // 🔥 Resetar paginação ao ordenar
+    }
 
-        <TouchableOpacity style={styles.btn} onPress={() => sortBy("name")}>
-          <Text style={styles.btnText}>Alfabética</Text>
-        </TouchableOpacity>
+    // 🔥 NOVO — cálculo de itens paginados
+    const totalPages = Math.ceil(data.length / itemsPerPage);
 
-        <TouchableOpacity style={styles.btn} onPress={() => sortBy("totalVolume")}>
-          <Text style={styles.btnText}>Volume</Text>
-        </TouchableOpacity>
+    const paginatedData = useMemo(() => {
+        const start = (currentPage - 1) * itemsPerPage;
+        return data.slice(start, start + itemsPerPage);
+    }, [data, currentPage]);
 
-        <TouchableOpacity style={styles.btn} onPress={toggleOrder}>
-          <Text style={styles.btnText}>
-            {order === "asc" ? "⬆️" : "⬇️"}
-          </Text>
-        </TouchableOpacity>
-      </View>
+    return (
+        <View style={styles.container}>
+            <View style={styles.top}>
+                <Text style={styles.title}>Ordenar por:</Text>
 
-      <FlatList
-        data={data}
-        keyExtractor={(item) => item.coin_id}
-        contentContainerStyle={{ paddingBottom: 50 }}
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            <Image source={{ uri: item.image }} style={styles.img} />
+                <TouchableOpacity style={styles.btn} onPress={() => sortBy("current_price")}>
+                    <Text style={styles.btnText}>Preço</Text>
+                </TouchableOpacity>
 
-            <View>
-              <Text style={styles.name}>{item.name} ({item.symbol})</Text>
-              <Text style={styles.info}>💰 ${item.currentPrice.toFixed(2)}</Text>
-              <Text style={styles.info}>📊 {item.PriceChange24h}%</Text>
-              <Text style={styles.info}>📈 {item.totalVolume.toLocaleString()}</Text>
+                <TouchableOpacity style={styles.btn} onPress={() => sortBy("name")}>
+                    <Text style={styles.btnText}>Alfabética</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.btn} onPress={() => sortBy("total_volume")}>
+                    <Text style={styles.btnText}>Volume</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.btn} onPress={toggleOrder}>
+                    <Text style={styles.btnText}>{order === "asc" ? "⬆️" : "⬇️"}</Text>
+                </TouchableOpacity>
             </View>
-          </View>
-        )}
-      />
-    </View>
-  );
+
+            <FlatList
+                data={paginatedData}
+                keyExtractor={(item, index) => item.coin_id ?? index.toString()}
+                contentContainerStyle={{ paddingBottom: 80 }}
+                renderItem={({ item }) => (
+                    <TouchableOpacity
+                        style={styles.card}
+                        onPress={() =>
+                            navigation.navigate("Coin_Screen", {
+                                coinId: (item.id ?? item.coin_id) || "",
+                            })
+                        }
+                    >
+                        <Image source={{ uri: item.image }} style={styles.img} />
+                        <View>
+                            <Text style={styles.name}>{item.name} ({item.symbol})</Text>
+                            <Text style={styles.info}>💰 ${item.current_price.toFixed(2)}</Text>
+                            <Text style={styles.info}>📊 {item.price_change_percentage_24h}%</Text>
+                            <Text style={styles.info}>📈 {item.total_volume?.toLocaleString() ?? "N/A"}</Text>
+                        </View>
+                    </TouchableOpacity>
+                )}
+            />
+
+            
+            <View style={styles.pagination}>
+                <TouchableOpacity
+                    style={[styles.pageBtn, currentPage === 1 && styles.disabled]}
+                    disabled={currentPage === 1}
+                    onPress={() => setCurrentPage(currentPage - 1)}
+                >
+                    <Text style={styles.pageText}>Anterior</Text>
+                </TouchableOpacity>
+
+                <Text style={styles.pageIndicator}>
+                    {currentPage} / {totalPages}
+                </Text>
+
+                <TouchableOpacity
+                    style={[styles.pageBtn, currentPage === totalPages && styles.disabled]}
+                    disabled={currentPage === totalPages}
+                    onPress={() => setCurrentPage(currentPage + 1)}
+                >
+                    <Text style={styles.pageText}>Próxima</Text>
+                </TouchableOpacity>
+            </View>
+        </View>
+    );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: "#000",
-    flex: 1,
-    padding: 16,
-  },
-  top: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    marginBottom: 10,
-  },
-  title: {
-    color: "#fff",
-    fontSize: 18,
-    width: "100%",
-  },
-  btn: {
-    backgroundColor: "#111",
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    borderRadius: 6,
-  },
-  btnText: {
-    color: "#fff",
-  },
-  card: {
-    flexDirection: "row",
-    backgroundColor: "#111",
-    padding: 12,
-    marginBottom: 10,
-    borderRadius: 10,
-    alignItems: "center",
-    gap: 10,
-  },
-  img: {
-    width: 40,
-    height: 40,
-  },
-  name: {
-    color: "#fff",
-    fontSize: 16,
-  },
-  info: {
-    color: "#aaa",
-    fontSize: 14,
-  },
+    container: {
+        backgroundColor: "#000",
+        flex: 1,
+        padding: 16,
+    },
+    top: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        gap: 8,
+        marginBottom: 10,
+    },
+    title: {
+        color: "#fff",
+        fontSize: 18,
+        width: "100%",
+    },
+    btn: {
+        backgroundColor: "#111",
+        paddingVertical: 6,
+        paddingHorizontal: 10,
+        borderRadius: 6,
+    },
+    btnText: {
+        color: "#fff",
+    },
+    card: {
+        flexDirection: "row",
+        backgroundColor: "#111",
+        padding: 12,
+        marginBottom: 10,
+        borderRadius: 10,
+        alignItems: "center",
+        gap: 10,
+    },
+    img: {
+        width: 40,
+        height: 40,
+    },
+    name: {
+        color: "#fff",
+        fontSize: 16,
+    },
+    info: {
+        color: "#aaa",
+        fontSize: 14,
+    },
+
+    
+    pagination: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        paddingVertical: 10,
+        backgroundColor: "#000",
+    },
+    pageBtn: {
+        backgroundColor: "#111",
+        paddingVertical: 8,
+        paddingHorizontal: 12,
+        borderRadius: 6,
+    },
+    disabled: {
+        opacity: 0.4,
+    },
+    pageText: {
+        color: "#fff",
+        fontSize: 14,
+    },
+    pageIndicator: {
+        color: "#fff",
+        fontSize: 16,
+        paddingTop: 6,
+    },
 });
 
 /*
