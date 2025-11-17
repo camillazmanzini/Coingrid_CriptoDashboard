@@ -6,6 +6,6 @@ export default function App() {
    return (
     <FavoritesProvider> 
        <AppNavigator/>
-    </FavoritesProvider> 
-  );
+    </FavoritesProvider>
+);
 }
