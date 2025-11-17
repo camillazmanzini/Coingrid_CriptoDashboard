@@ -1,54 +1,49 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
   FlatList,
   Image,
   TouchableOpacity,
-  ActivityIndicator,
   StyleSheet,
 } from "react-native";
 import Checkbox from "expo-checkbox";
-import { getCoins } from "../api/api";
 import type { CoinData } from "../types/Coin";
-import type { Filters } from "../types/Filter";
 import { useNavigation } from "@react-navigation/native";
 import { useFavorites } from "../Context/FavoritesContext";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../Navigation/AppNavigator";
 
 interface Props {
-    coins: CoinData[];
+  coins: CoinData[];
 }
 
 export default function HomeCoinTable({ coins }: Props) {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
-    const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const totalPages = Math.ceil(coins.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentCoins = coins.slice(startIndex, startIndex + itemsPerPage);
 
-    const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 10;
-
-    const totalPages = Math.ceil(coins.length / itemsPerPage);
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentCoins = coins.slice(startIndex, startIndex + itemsPerPage);
-
-
-    const { isFavorite, toggleFavorite } = useFavorites();
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   function renderCoin({ item }: { item: CoinData }) {
     const coinId = item.id ?? item.coin_id ?? "";
     return (
       <TouchableOpacity
+        testID="coin-item"
         style={styles.coinContainer}
         onPress={() => navigation.navigate("Coin_Screen", { coinId })}
       >
-         <View style={styles.coinRow}>
-           <Checkbox
-               value={coinId !== "" && isFavorite(coinId)}
-               onValueChange={() => {
-                    if (coinId !== "") toggleFavorite(coinId);
-               }}
-           />
+        <View style={styles.coinRow}>
+          <Checkbox
+            value={coinId !== "" && isFavorite(coinId)}
+            onValueChange={() => {
+              if (coinId !== "") toggleFavorite(coinId);
+            }}
+          />
           <Text style={styles.rank}>{item.market_cap_rank}</Text>
           <Image source={{ uri: item.image }} style={styles.coinImage} />
           <Text style={styles.name}>{item.name}</Text>
@@ -81,12 +76,12 @@ export default function HomeCoinTable({ coins }: Props) {
   return (
     <View style={styles.container}>
       <FlatList
-        data={coins}
+        data={currentCoins}
         renderItem={renderCoin}
         keyExtractor={(item, index) => `${item.id ?? index}`}
       />
 
-     <View style={styles.pagination}>
+      <View style={styles.pagination}>
         <TouchableOpacity
           onPress={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
           style={[styles.pageButton, currentPage === 1 && styles.disabled]}
@@ -94,98 +89,34 @@ export default function HomeCoinTable({ coins }: Props) {
           <Text style={styles.pageText}>Anterior</Text>
         </TouchableOpacity>
 
-        <Text style={styles.pageIndicator}>
-          {currentPage} / {totalPages}
-        </Text>
+        <Text style={styles.pageIndicator}>{currentPage} / {totalPages}</Text>
 
         <TouchableOpacity
           onPress={() => currentPage < totalPages && setCurrentPage(currentPage + 1)}
           style={[styles.pageButton, currentPage === totalPages && styles.disabled]}
         >
-          <Text style={styles.pageText}>Próxima</Text>
+          <Text style={styles.pageText}>PrÃ³xima</Text>
         </TouchableOpacity>
       </View>
-    </View >
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: "0D1C3A",
-        padding: 16,
-    },
-    loadingContainer: {
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
-    },
-    loadingText: {
-        color: "#fff",
-        marginTop: 10,
-    },
-    coinContainer: {
-        backgroundColor: "#1E1E1E",
-        borderRadius: 10,
-        padding: 12,
-        marginVertical: 6,
-    },
-    coinRow: {
-        flexDirection: "row",
-        alignItems: "center",
-    },
-    coinInfo: {
-        marginTop: 8,
-        flexDirection: "row",
-        justifyContent: "space-between",
-    },
-    coinImage: {
-        width: 24,
-        height: 24,
-        marginHorizontal: 6,
-    },
-    rank: {
-        color: "#999",
-        width: 30,
-        textAlign: "right",
-    },
-    name: {
-        color: "#fff",
-        fontWeight: "bold",
-    },
-    symbol: {
-        color: "#888",
-        marginLeft: 4,
-    },
-    price: {
-        color: "#fff",
-    },
-    change: {
-        fontWeight: "bold",
-    },
-    marketCap: {
-        color: "#aaa",
-        fontSize: 12,
-    },
-    pagination: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginTop: 16,
-    },
-    pageButton: {
-        paddingVertical: 6,
-        paddingHorizontal: 12,
-        backgroundColor: "#333",
-        borderRadius: 6,
-    },
-    pageText: {
-        color: "#fff",
-    },
-    disabled: {
-        opacity: 0.4,
-    },
-    pageIndicator: {
-        color: "#fff",
-    },
+  container: { flex: 1, backgroundColor: "0D1C3A", padding: 16 },
+  coinContainer: { backgroundColor: "#1E1E1E", borderRadius: 10, padding: 12, marginVertical: 6 },
+  coinRow: { flexDirection: "row", alignItems: "center" },
+  coinInfo: { marginTop: 8, flexDirection: "row", justifyContent: "space-between" },
+  coinImage: { width: 24, height: 24, marginHorizontal: 6 },
+  rank: { color: "#999", width: 30, textAlign: "right" },
+  name: { color: "#fff", fontWeight: "bold" },
+  symbol: { color: "#888", marginLeft: 4 },
+  price: { color: "#fff" },
+  change: { fontWeight: "bold" },
+  marketCap: { color: "#aaa", fontSize: 12 },
+  pagination: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 16 },
+  pageButton: { paddingVertical: 6, paddingHorizontal: 12, backgroundColor: "#333", borderRadius: 6 },
+  pageText: { color: "#fff" },
+  disabled: { opacity: 0.4 },
+  pageIndicator: { color: "#fff" },
 });
