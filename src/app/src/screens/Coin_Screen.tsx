@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, ActivityIndicator, StyleSheet, Image, TouchableOpacity } from "react-native";
-import { RouteProp, useRoute, useNavigation } from "@react-navigation/native";
+import { RouteProp, useRoute } from "@react-navigation/native";
 import type { RootStackParamList } from "../Navigation/AppNavigator";
 import { getCoins } from "../api/api";
 import HeaderCoin from "../components/HeaderCoin";
@@ -9,12 +9,10 @@ type CoinScreenRouteProp = RouteProp<RootStackParamList, "Coin_Screen">;
 
 export default function Coin_Screen() {
   const route = useRoute<CoinScreenRouteProp>();
-  const navigation = useNavigation();
   const { coinId } = route.params;
 
   const [coin, setCoin] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-
   const [selectedRange, setSelectedRange] = useState("30d");
 
   useEffect(() => {
@@ -46,7 +44,7 @@ export default function Coin_Screen() {
 
       <View style={styles.coinHeader}>
         <Image source={{ uri: coin.image }} style={styles.image} />
-        <Text style={styles.title}>{coin.name}</Text>
+        <Text testID="coin-title" style={styles.title}>{coin.name}</Text>
         <Text style={styles.symbol}>{coin.symbol.toUpperCase()}</Text>
       </View>
 
@@ -74,8 +72,6 @@ export default function Coin_Screen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#000" },
   loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center" },
-
-  back: { padding: 16 },
 
   coinHeader: { alignItems: "center", marginTop: 10 },
   image: { width: 60, height: 60 },

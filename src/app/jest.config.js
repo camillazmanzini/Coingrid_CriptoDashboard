@@ -1,24 +1,21 @@
 module.exports = {
   preset: "jest-expo",
   testEnvironment: "jsdom",
-  transform: {
-    "^.+\\.(js|jsx|ts|tsx)$": "babel-jest",
-  },
+
   transformIgnorePatterns: [
-    "node_modules/(?!(jest-)?react-native" +
-      "|@react-native" +
-      "|react-clone-referenced-element" +
-      "|@react-navigation" +
-      "|expo(nent)?|@expo(nent)?/.*" +
-      "|expo-modules-core" +
-      "|unimodules-*|native-base" +
-      "|react-native-svg" +
-      ")"
+    "node_modules/(?!react-native|expo|@expo|@react-native|@react-navigation)"
   ],
-  setupFilesAfterEnv: ["@testing-library/jest-native/extend-expect"],
+
   moduleNameMapper: {
-    "^@react-navigation/native$":
+    "\\.(css|less|scss|sass)$": "<rootDir>/Testes/mocks/styleMock.js",
+    "\\.(png|jpg|jpeg|gif|svg)$": "<rootDir>/Testes/mocks/fileMock.js",
+
+    "@react-navigation/native$":
       "<rootDir>/Testes/mocks/@react-navigation/native.js",
-    "\\.svg$": "<rootDir>/Testes/mocks/fileMock.js"
-  }
+
+    "@react-navigation/native-stack$":
+      "<rootDir>/Testes/mocks/@react-navigation/native-stack.js"
+  },
+
+  setupFilesAfterEnv: ["@testing-library/jest-native/extend-expect"]
 };
