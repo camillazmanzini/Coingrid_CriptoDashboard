@@ -22,7 +22,7 @@ export default function HeaderCoin() {
           style={styles.side}
           onPress={() => navigation.navigate("Home")}
         >
-          <ArrowLeft size={28} color="#ff2bd1" />
+        <ArrowLeft size={28} color="#ff2bd1" />
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => navigation.navigate("Home")}> 

@@ -1,4 +1,4 @@
-﻿import type { CoinData } from "../types/Coin";
+﻿import type { CoinData, OHLCData } from "../types/Coin";
 
 const base = "http://camillamanzini-001-site1.ktempurl.com/api" ?? "/api";
 console.log("🌐 Base URL =", base);
@@ -30,5 +30,7 @@ export async function getCoinHistory(id: string, timeframe: string): Promise<Coi
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Erro HTTP ${res.status}`);
 
-    return res.json();
+    const data: CoinData[] = await res.json();
+
+       return data;
 }
