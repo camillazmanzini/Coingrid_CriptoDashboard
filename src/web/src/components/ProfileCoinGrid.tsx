@@ -23,7 +23,7 @@ export default function ProfileCoinGrid({ coins: allCoins = [] }: CoinListProps)
     const [currentPage, setCurrentPage] = useState(1);
 
     // Fonte de dados: diretamente os favoritos (array de CoinData) vindos do contexto
-    // Se você quiser usar `allCoins` para enriquecer os dados, podemos mesclar aqui.
+    
     const favoriteCoins: CoinData[] = favorites ?? [];
 
     // Função pura para ordenar a lista
@@ -71,7 +71,7 @@ export default function ProfileCoinGrid({ coins: allCoins = [] }: CoinListProps)
         return <p className="text-gray-300 text-center mt-10 text-lg">⭐ Nenhuma moeda adicionada aos favoritos.</p>;
     }
 
-    // handler de paginação (estado local)
+    // handler de paginação 
     const handlePageChange = (page: number) => {
         setCurrentPage(page);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -101,7 +101,7 @@ export default function ProfileCoinGrid({ coins: allCoins = [] }: CoinListProps)
                 </div>
             </div>
 
-            {/* Paginação: usamos sortedCoins como fonte */}
+           
             <Pagination
                 items={sortedCoins}
                 itemsPerPage={itemsPerPage}
@@ -117,14 +117,14 @@ export default function ProfileCoinGrid({ coins: allCoins = [] }: CoinListProps)
                                     className="gridItem"
                                     style={{ display: "flex", alignItems: "center", gap: "10px" }}
                                 >
-                                    {/* Checkbox: passa o objeto coin para toggleFavorite */}
+                                   
                                     <input
                                         type="checkbox"
                                         checked={true}
                                         onChange={() => toggleFavorite(coin)}
                                     />
 
-                                    {/* Link com sua estrutura e classes originais */}
+                                   
                                     <Link to={`/coin/${coinId}`} className="nav-btn home-inline" style={{ textDecoration: "none", color: "inherit", flex: 1 }}>
                                         <ul>
                                             <li className="gridItem">
