@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  View,
-  Text,
-  ActivityIndicator,
-  StyleSheet,
-  Image,
-  TouchableOpacity,
-} from "react-native";
+import { View, Text, ActivityIndicator, StyleSheet, Image, TouchableOpacity } from "react-native";
 import { RouteProp, useRoute } from "@react-navigation/native";
 import type { RootStackParamList } from "../Navigation/AppNavigator";
 
@@ -82,7 +75,7 @@ export default function Coin_Screen() {
 
       <View style={styles.coinHeader}>
         <Image source={{ uri: coin.image }} style={styles.image} />
-        <Text style={styles.title}>{coin.name}</Text>
+        <Text testID="coin-title" style={styles.title}>{coin.name}</Text>
         <Text style={styles.symbol}>{coin.symbol.toUpperCase()}</Text>
       </View>
 

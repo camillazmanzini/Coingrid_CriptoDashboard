@@ -1,20 +1,22 @@
 ﻿import React, { useEffect, useState, useMemo } from "react";
 import { View, Text, Image, FlatList, TouchableOpacity, StyleSheet } from "react-native";
+import Checkbox from "expo-checkbox";
 import { useNavigation } from "@react-navigation/native";
 import type { StackNavigationProp } from "@react-navigation/stack";
 import type { RootStackParamList } from "../Navigation/AppNavigator";
 import { getCoins } from "../api/api";
 import { CoinData } from "@/types/Coin";
+import { useFavorites } from "../Context/FavoritesContext";
 
 export default function ProfileCoinGrid() {
     const [data, setData] = useState<CoinData[]>([]);
     const [order, setOrder] = useState<"asc" | "desc">("desc");
 
-    // 🔥 NOVO — paginação
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 12;
 
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const { isFavorite, toggleFavorite, favorites } = useFavorites();
 
     useEffect(() => {
         const load = async () => {
@@ -30,7 +32,7 @@ export default function ProfileCoinGrid() {
     }, []);
 
     function toggleOrder() {
-        setOrder(order === "asc" ? "desc" : "asc");
+        setOrder((s) => (s === "asc" ? "desc" : "asc"));
     }
 
     function sortBy(field: keyof CoinData) {
@@ -39,9 +41,7 @@ export default function ProfileCoinGrid() {
             const bVal = b[field];
 
             if (typeof aVal === "string" && typeof bVal === "string") {
-                return order === "asc"
-                    ? aVal.localeCompare(bVal)
-                    : bVal.localeCompare(aVal);
+                return order === "asc" ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
             }
 
             if (typeof aVal === "number" && typeof bVal === "number") {
@@ -52,16 +52,58 @@ export default function ProfileCoinGrid() {
         });
 
         setData(sorted);
-        setCurrentPage(1); // 🔥 Resetar paginação ao ordenar
+        setCurrentPage(1);
     }
 
-    // 🔥 NOVO — cálculo de itens paginados
-    const totalPages = Math.ceil(data.length / itemsPerPage);
+    // Filtra apenas as moedas que estão em favorites (usa id ou coin_id)
+    const filteredData = useMemo(() => {
+        if (!favorites || favorites.length === 0) return [];
+        return data.filter((c) => {
+            const id = c.id ?? c.coin_id ?? "";
+            return id !== "" && favorites.includes(id);
+        });
+    }, [data, favorites]);
+
+    const totalPages = Math.max(1, Math.ceil(filteredData.length / itemsPerPage));
 
     const paginatedData = useMemo(() => {
         const start = (currentPage - 1) * itemsPerPage;
-        return data.slice(start, start + itemsPerPage);
-    }, [data, currentPage]);
+        return filteredData.slice(start, start + itemsPerPage);
+    }, [filteredData, currentPage]);
+
+    // renderItem: coinId é declarado AQUI e utilizado SOMENTE dentro deste bloco
+    function renderItem({ item }: { item: CoinData }) {
+        const coinId = (item.id ?? item.coin_id ?? "").toString();
+
+        // caso não exista coinId, retornamos null (proteção)
+        if (!coinId) return null;
+
+        return (
+            <TouchableOpacity
+                style={styles.card}
+                onPress={() => navigation.navigate("Coin_Screen", { coinId })}
+            >
+                <Checkbox
+                    value={isFavorite(coinId)}
+                    onValueChange={() => {
+                        toggleFavorite(coinId);
+                        
+                        setCurrentPage(1);
+                    }}
+                />
+
+                <Image source={{ uri: item.image }} style={styles.img} />
+                <View>
+                    <Text style={styles.name}>
+                        {item.name} ({item.symbol})
+                    </Text>
+                    <Text style={styles.info}>💰 ${item.current_price?.toFixed(2)}</Text>
+                    <Text style={styles.info}>📊 {item.price_change_percentage_24h}%</Text>
+                    <Text style={styles.info}>📈 {item.total_volume?.toLocaleString() ?? "N/A"}</Text>
+                </View>
+            </TouchableOpacity>
+        );
+    }
 
     return (
         <View style={styles.container}>
@@ -87,34 +129,16 @@ export default function ProfileCoinGrid() {
 
             <FlatList
                 data={paginatedData}
-                keyExtractor={(item, index) => item.coin_id ?? index.toString()}
+                keyExtractor={(item, index) => (item.id ?? item.coin_id ?? index).toString()}
                 contentContainerStyle={{ paddingBottom: 80 }}
-                renderItem={({ item }) => (
-                    <TouchableOpacity
-                        style={styles.card}
-                        onPress={() =>
-                            navigation.navigate("Coin_Screen", {
-                                coinId: (item.id ?? item.coin_id) || "",
-                            })
-                        }
-                    >
-                        <Image source={{ uri: item.image }} style={styles.img} />
-                        <View>
-                            <Text style={styles.name}>{item.name} ({item.symbol})</Text>
-                            <Text style={styles.info}>💰 ${item.current_price.toFixed(2)}</Text>
-                            <Text style={styles.info}>📊 {item.price_change_percentage_24h}%</Text>
-                            <Text style={styles.info}>📈 {item.total_volume?.toLocaleString() ?? "N/A"}</Text>
-                        </View>
-                    </TouchableOpacity>
-                )}
+                renderItem={renderItem}
             />
 
-            
             <View style={styles.pagination}>
                 <TouchableOpacity
                     style={[styles.pageBtn, currentPage === 1 && styles.disabled]}
                     disabled={currentPage === 1}
-                    onPress={() => setCurrentPage(currentPage - 1)}
+                    onPress={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 >
                     <Text style={styles.pageText}>Anterior</Text>
                 </TouchableOpacity>
@@ -126,7 +150,7 @@ export default function ProfileCoinGrid() {
                 <TouchableOpacity
                     style={[styles.pageBtn, currentPage === totalPages && styles.disabled]}
                     disabled={currentPage === totalPages}
-                    onPress={() => setCurrentPage(currentPage + 1)}
+                    onPress={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 >
                     <Text style={styles.pageText}>Próxima</Text>
                 </TouchableOpacity>
@@ -137,7 +161,7 @@ export default function ProfileCoinGrid() {
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: "#000",
+        backgroundColor: "0D1C3A",
         flex: 1,
         padding: 16,
     },
@@ -146,6 +170,7 @@ const styles = StyleSheet.create({
         flexWrap: "wrap",
         gap: 8,
         marginBottom: 10,
+        justifyContent: "space-between",
     },
     title: {
         color: "#fff",
@@ -182,8 +207,6 @@ const styles = StyleSheet.create({
         color: "#aaa",
         fontSize: 14,
     },
-
-    
     pagination: {
         flexDirection: "row",
         justifyContent: "space-between",
@@ -209,6 +232,7 @@ const styles = StyleSheet.create({
         paddingTop: 6,
     },
 });
+
 
 /*
 
