@@ -19,7 +19,7 @@ export default function HomeCoinTable({ filters }: Props) {
   const [coins, setCoins] = useState<CoinData[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 8; 
+  const itemsPerPage = 6; 
  
   useEffect(() => {
     const fetchCoins = async () => {
@@ -105,21 +105,21 @@ export default function HomeCoinTable({ filters }: Props) {
         console.log("➡️ Navegando para /coin/", coinId);
 
           return (
-            <>
+            <div className="gridItem">
               <input
               type="checkbox"
               checked={isFavorite(coinId)}
               onChange={() => toggleFavorite(coin)}
-              className="w-4 h-4 cursor-pointer"
+              className="checkbox"
               />
           <Link
             to={`/coin/${coinId}`}
-            className="nav-btn home-inline"
+            className="nav-btn home-inline tableItem"
             key={coinId}
             style={{ textDecoration: "none", color: "inherit" }}
           >
             <ul>
-              <li>
+                <li className="gridItem">
                 <strong>{coin.market_cap_rank}</strong>{" "}
                 <img
                   src={coin.image}
@@ -143,12 +143,12 @@ export default function HomeCoinTable({ filters }: Props) {
               </li>
             </ul>
              </Link>
-            </>
+            </div>
         );
       })}
       </div>
             <div className="flex justify-center mt-8 mb-12"
-                style={{ marginBottom: "1.5rem"} }
+                style={{ marginBottom: "3rem"} }
             >
              <Pagination
                  currentPage={currentPage}

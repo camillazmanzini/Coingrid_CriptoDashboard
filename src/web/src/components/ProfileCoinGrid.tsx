@@ -68,7 +68,7 @@ export default function ProfileCoinGrid({ coins: allCoins = [] }: CoinListProps)
     }, [favoriteCoins, sortField, order]);
 
     if (!sortedCoins || sortedCoins.length === 0) {
-        return <p className="text-gray-300 text-center mt-10 text-lg">⭐ Nenhuma moeda adicionada aos favoritos.</p>;
+        return <p className="textNoFav">⭐ Nenhuma moeda adicionada aos favoritos.</p>;
     }
 
     // handler de paginação 
@@ -115,19 +115,20 @@ export default function ProfileCoinGrid({ coins: allCoins = [] }: CoinListProps)
                                 <div
                                     key={coinId}
                                     className="gridItem"
-                                    style={{ display: "flex", alignItems: "center", gap: "10px" }}
+                                   
                                 >
                                    
                                     <input
                                         type="checkbox"
                                         checked={true}
                                         onChange={() => toggleFavorite(coin)}
+                                        className="checkbox"
                                     />
 
                                    
-                                    <Link to={`/coin/${coinId}`} className="nav-btn home-inline" style={{ textDecoration: "none", color: "inherit", flex: 1 }}>
+                                    <Link to={`/coin/${coinId}`} className="nav-btn home-inline profileItem" style={{ textDecoration: "none", color: "inherit", flex: 1 }}>
                                         <ul>
-                                            <li className="gridItem">
+                                            <li >
                                                 <img
                                                     src={coin.image}
                                                     alt={coin.name}
