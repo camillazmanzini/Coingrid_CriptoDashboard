@@ -8,6 +8,8 @@ import type { CoinData } from "@/types/coin";
 import type { Filters } from "@/types/filters";
 import Pagination from "@/components/Pagination";
 import { useFavorites } from "@/context/FavoritesContext";  
+import { useAuth } from "@/context/AuthContext";
+
 
 interface Props {
     filters: Filters;
@@ -20,7 +22,11 @@ export default function HomeCoinTable({ filters }: Props) {
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6; 
- 
+
+  const { toggleFavorite, isFavorite } = useFavorites();
+
+  const { isAuthenticated } = useAuth();
+
   useEffect(() => {
     const fetchCoins = async () => {
       try {
@@ -101,7 +107,7 @@ export default function HomeCoinTable({ filters }: Props) {
         const coinId = (coin as any).coin_id ?? coin.id ?? "";
           if (!coinId) return null;
 
-          const { toggleFavorite, isFavorite } = useFavorites();
+         
         console.log("➡️ Navegando para /coin/", coinId);
 
           return (
@@ -109,7 +115,13 @@ export default function HomeCoinTable({ filters }: Props) {
               <input
               type="checkbox"
               checked={isFavorite(coinId)}
-              onChange={() => toggleFavorite(coin)}
+              onChange={() => {
+                   if (!isAuthenticated) {
+                         window.location.href = "/login";
+                         return;
+                   }
+                  toggleFavorite(coin);
+              }}
               className="checkbox"
               />
           <Link

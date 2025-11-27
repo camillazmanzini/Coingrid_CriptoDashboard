@@ -2,7 +2,6 @@ import React from 'react';
 
 import { LockOutlined } from "@mui/icons-material";
 import {
-  Container,
   CssBaseline,
   GlobalStyles,
   Box,
@@ -11,14 +10,19 @@ import {
   TextField,
   Button
 } from "@mui/material";
-import { GridLegacy as Grid } from '@mui/material';
+import Grid from '@mui/material/Grid';
+import Container from "@mui/material/Container";
 import logo from "@assets/logo.svg"
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+    const navigate = useNavigate();
 
 const handleLogin = () => {
   const storedEmail = localStorage.getItem("email");
@@ -26,7 +30,8 @@ const handleLogin = () => {
 
   if (email === storedEmail && password === storedPassword) {
     alert("Login realizado com sucesso!");
-    window.location.href = "/perfil";
+    login(email, password);
+      navigate("/perfil");
   } else {
     alert("E-mail ou senha incorretos.");
   }
