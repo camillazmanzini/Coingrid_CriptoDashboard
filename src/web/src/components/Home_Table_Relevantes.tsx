@@ -108,7 +108,9 @@ export default function HomeCoinTable({ filters }: Props) {
           if (!coinId) return null;
 
          
-        console.log("➡️ Navegando para /coin/", coinId);
+          console.log("➡️ Navegando para /coin/", coinId);
+          console.log("coinId que está indo no Link:", coinId);
+          console.log("Objeto coin:", coin);
 
           return (
             <div className="gridItem">
@@ -124,6 +126,7 @@ export default function HomeCoinTable({ filters }: Props) {
               }}
               className="checkbox"
               />
+          
           <Link
             to={`/coin/${coinId}`}
             className="nav-btn home-inline tableItem"

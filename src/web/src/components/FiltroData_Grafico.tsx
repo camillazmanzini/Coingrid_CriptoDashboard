@@ -37,6 +37,7 @@ const FiltroData_Grafico: React.FC<FiltroDataGraficoProps> = ({ coinId }) => {
           padding: "6px",
           gap: "4px",
           fontFamily: "var(--font-body)", 
+          borderRadius: "0.5rem",
         }}
       >
         {timeframes.map((tf) => {
