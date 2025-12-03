@@ -24,7 +24,7 @@ export default function Home() {
         maxPrice: "",
         min24h: "",
         max24h: "",
-        sortOrder: "asc",
+        sortOrder: "desc",
     });
 
   // vai pegar o input do filtro e aplicar na tabela 
@@ -51,7 +51,7 @@ export default function Home() {
             maxPrice: "",
             min24h: "",
             max24h: "",
-            sortOrder: "asc",
+            sortOrder: "desc",
         });
     };
 

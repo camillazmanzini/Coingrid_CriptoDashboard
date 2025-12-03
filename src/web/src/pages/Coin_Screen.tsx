@@ -7,6 +7,7 @@ import FiltroData_Grafico from "@components/FiltroData_Grafico";
 import { getCoinHistory } from "@/api/api";
 import type { CoinData } from "@/types/coin";
 import "@/styles/global.css";
+import "@/styles/CoinScreen.css"; 
 
 export default function CoinScreen() {
   const { id } = useParams<{ id?: string }>();
@@ -19,11 +20,11 @@ export default function CoinScreen() {
       if (!id) return;
       try {
         console.log(`📡 Buscando histórico para ${id}`);
-        const history = await getCoinHistory(id, "7d");
+        const history = await getCoinHistory(id, "1y");
 
         if (!history || !history.length) {
           console.warn("⚠️ Nenhum histórico retornado.");
-          navigate("/notfound");
+          
           return;
         }
 
@@ -33,7 +34,7 @@ export default function CoinScreen() {
         setCoin(latest);
       } catch (error) {
         console.error("❌ Erro ao buscar histórico:", error);
-        navigate("/notfound");
+        
       } finally {
         setLoading(false);
       }
@@ -52,12 +53,6 @@ export default function CoinScreen() {
           </p>
         ) : coin ? (
           <>
-            <h1 className="text-4xl font-bold mb-2">{coin.name}</h1>
-            <p className="text-gray-400 uppercase mb-8">{coin.symbol}</p>
-            <p className="text-gray-300 text-sm mb-4">
-              💰 Preço atual: ${coin.current_price?.toLocaleString("en-US")}
-            </p>
-
             <CoinScreenPlaceholder coin={coin} />
           </>
         ) : (

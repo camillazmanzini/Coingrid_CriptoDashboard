@@ -148,9 +148,16 @@ li {
 
 .Grid {
     margin-left: 110px; 
-    margin-bottom: 5.6rem
+    margin-bottom: 5.6rem;
+
 }
 
+.gridItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
 
 .pagination {
     display: flex;
@@ -184,7 +191,29 @@ li {
          cursor: not-allowed;
 }
 
+.checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent-pink);
+    cursor: pointer;
+}
 
+.textNoFav {
+    font-family: var(--font-hx);
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-top: 0.5rem;
+    margin-bottom: 53rem;
+    text-align: center;
+}
+
+.profileItem {
+    max-width: 1930px;
+}
+
+.tableItem {
+    width: 1930px;
+}
 @media (max-width: 768px) {
     .GridLeft {
         width: 60px;

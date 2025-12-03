@@ -8,6 +8,7 @@ import type { CoinData } from "@/types/coin";
 import type { Filters } from "@/types/filters";
 import Pagination from "@/components/Pagination";
 import { useFavorites } from "@/context/FavoritesContext";    
+import { useAuth } from "@/context/AuthContext";
 
 interface Props {
     filters: Filters;
@@ -17,7 +18,11 @@ export default function HomeTrendTable({ filters }: Props) {
     const [coins, setCoins] = useState<CoinData[]>([]);
     const [loading, setLoading] = useState(true);
     const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 8;
+    const itemsPerPage = 6;
+
+    const { toggleFavorite, isFavorite } = useFavorites();
+
+    const { isAuthenticated } = useAuth();
 
     useEffect(() => {
         const fetchCoins = async () => {
@@ -94,23 +99,29 @@ export default function HomeTrendTable({ filters }: Props) {
                     const coinId = (coin as any).coin_id ?? coin.id ?? "";
                     if (!coinId) return null;
 
-                    const { toggleFavorite, isFavorite } = useFavorites();
+                   
                     return (
-                        <>
+                        <div className="gridItem">
                         <input
                             type="checkbox"
                             checked={isFavorite(coinId)}
-                            onChange={() => toggleFavorite(coin)}
-                            className="w-4 h-4 cursor-pointer"
+                                onChange={() => {
+                                    if (!isAuthenticated) {
+                                        window.location.href = "/login";
+                                        return;
+                                    }
+                                    toggleFavorite(coin);
+                                }}
+                            className="checkbox"
                         />
                         <Link
                             to={`/coin/${coinId}`}
-                            className="nav-btn home-inline"
+                            className="nav-btn home-inline tableItem"
                             key={coinId}
                             style={{ textDecoration: "none", color: "inherit" }}
                         >
                             <ul>
-                                <li>
+                                <li className="gridItem">
                                     <strong>{coin.market_cap_rank}</strong>{" "}
                                     <img
                                         src={coin.image}
@@ -134,13 +145,13 @@ export default function HomeTrendTable({ filters }: Props) {
                                 </li>
                             </ul>
                             </Link>
-                        </>
+                        </div>
                     );
                 })}
             </div>
 
             <div
-                style={{marginBottom:"1.5rem" } }> 
+                style={{marginBottom:"3rem" } }> 
             <Pagination
                 currentPage={currentPage}
                 totalPages={totalPages}
