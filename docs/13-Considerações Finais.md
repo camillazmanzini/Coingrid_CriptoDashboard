@@ -1,6 +1,5 @@
 # Considerações Finais  
 ### Projeto: CriptoGrid – Aplicação Full Stack para Consulta e Visualização de Dados de Criptomoedas  
-### Formato: Híbrido (Técnico + Acadêmico)
 
 ---
 
@@ -132,21 +131,9 @@ Facilita depuração e manutenção futura.
 
 ---
 
-### 6. Documentação Técnica e Arquitetural
-A solução pode ser fortalecida com:
-
-- Diagramas de fluxo  
-- Documentação de endpoints da API  
-- Guia de arquitetura para novos colaboradores  
-
-Melhora entendimento global do projeto.
-
----
-
 ## 3. Análise Crítica e Propostas de Melhoria do Processo de Desenvolvimento
 
 ### **Pontos Positivos**
-- Boa evolução do projeto ao longo das etapas  
 - Versionamento organizado no GitHub  
 - Divisão clara entre backend, web e mobile  
 - Arquitetura simples, porém bem fundamentada  
@@ -155,8 +142,6 @@ Melhora entendimento global do projeto.
 ### **Possíveis Melhorias**
 - Uso de Issues e Pull Requests para melhorar rastreabilidade  
 - Maior detalhamento de requisitos antes da implementação  
-- Documentação técnica desde etapas iniciais  
-- Maior foco em testes automatizados  
 
 ---
 
@@ -169,7 +154,7 @@ O projeto CriptoGrid demonstra:
 - Organização efetiva entre backend, web e mobile  
 - Qualidade técnica e clareza arquitetural  
 
-Mesmo com desafios na participação do time, o resultado final é sólido e pronto para expansão futura — seja em novos recursos, melhorias de UX, gráficos avançados, dashboards ou integrações externas.
+Mesmo com desafios na participação do time, o resultado final é sólido e pronto para expansão futura, seja em novos recursos, melhorias de UX, gráficos avançados, dashboards ou integrações externas.
 
 O trabalho evidencia evolução técnica, maturidade arquitetural e capacidade de execução.
 
