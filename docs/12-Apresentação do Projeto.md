@@ -64,5 +64,3 @@ O projeto evita complexidade desnecessária, mas mantém portas abertas para exp
 4. O mesmo fluxo funciona no mobile via Expo
 
 ---
-# Fim da Apresentação  
-Obrigado!
