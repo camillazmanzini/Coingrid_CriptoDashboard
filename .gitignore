@@ -1,3 +1,4 @@
+
 # ===============================
 #  Node.js / JavaScript
 # ===============================
@@ -32,13 +33,6 @@ coverage/
 *.userosscache
 *.sln.docstates
 **.vsidx
-
-# Artefatos de build locais
-.bin/
-.Debug/
-.net8.0/
-**.dll
-.obj/
 
 # Visual Studio Code
 .vscode/
@@ -108,3 +102,23 @@ src/backend/**/checkpoints/
 src/backend/**/logs/
 *.checkpoint.json
 *.history.json
+
+# ===============================
+#  Regras adicionais para .NET
+# ===============================
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+*.user
+*.suo
+
+# AppSettings específicos de dev/local
+appsettings.Development.json
+appsettings.Local.json
+
+# Pacotes NuGet
+**/packages/
