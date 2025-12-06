@@ -1,3 +1,11 @@
+# Ignorar artefatos de build .NET
+bin/
+obj/
+*.dll
+*.exe
+*.cache
+*.log
+
 # ===============================
 #  Node.js / JavaScript
 # ===============================
