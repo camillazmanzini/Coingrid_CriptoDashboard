@@ -1,86 +1,117 @@
+Ôªøusing System.Net;
 using System.Net.Http.Json;
 using MongoDB.Driver;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Configuration; 
+using Microsoft.Extensions.Logging;
+using DataIngest_CoinGecko.Models;
 
 public class Worker : BackgroundService
 {
     private readonly ILogger<Worker> _logger;
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly IMongoCollection<CoinData> _coinCollection;
-    private readonly IConfiguration _configuration; 
 
-    private const string ApiUrlBase = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=4000&page=1&sparkline=false&price_change_percentage=24h";
+    private const string ApiUrl =
+        "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1";
 
     public Worker(
         ILogger<Worker> logger,
         IHttpClientFactory httpClientFactory,
-        IMongoCollection<CoinData> coinCollection,
-        IConfiguration configuration)
+        IMongoCollection<CoinData> coinCollection)
     {
         _logger = logger;
         _httpClientFactory = httpClientFactory;
         _coinCollection = coinCollection;
-        _configuration = configuration;
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        var interval = TimeSpan.FromHours(4);
-
-        var apiKey = _configuration.GetValue<string>("ApiKeys:CoinGecko");
-        if (string.IsNullOrEmpty(apiKey))
-        {
-            _logger.LogError("Chave da API CoinGecko n„o encontrada. A requisiÁ„o pode falhar com 403.");
-        }
-
-        var finalApiUrl = $"{ApiUrlBase}&x_cg_demo_api_key={apiKey}";
-
-        var httpClient = _httpClientFactory.CreateClient();
-        httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; CriptoGridWorker/1.0; +camillapzatz@gmail.com)");
-
-        _logger.LogInformation("Worker CoinGecko iniciado. Intervalo de execuÁ„o: {interval}", interval);
+        _logger.LogInformation("DataIngest_CoinGecko iniciado.");
 
         while (!stoppingToken.IsCancellationRequested)
         {
-            _logger.LogInformation("Worker rodando em: {time}", DateTimeOffset.Now);
-
             try
             {
-                _logger.LogInformation("Chamando API: {url}", finalApiUrl);
-
-                var coins = await httpClient.GetFromJsonAsync<List<CoinData>>(finalApiUrl, stoppingToken);
-
-                if (coins != null && coins.Any())
-                {
-                    coins.ForEach(c => c.IngestionDate = DateTime.UtcNow);
-
-                    _logger.LogInformation("Salvando {count} moedas no MongoDB.", coins.Count);
-
-                    await _coinCollection.InsertManyAsync(coins, cancellationToken: stoppingToken);
-
-                    _logger.LogInformation("Dados salvos com sucesso na coleÁ„o 'CoinData'.");
-                }
-                else
-                {
-                    _logger.LogWarning("Nenhum dado recebido da API.");
-                }
-            }
-            catch (OperationCanceledException)
-            {
-                break;
-            }
-            catch (HttpRequestException ex)
-            {
-                _logger.LogError(ex, "Erro HTTP ao chamar a API. Status: {status}", ex.StatusCode);
+                await IngestDataAsync(stoppingToken);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Ocorreu um erro inesperado ao buscar ou salvar os dados.");
+                _logger.LogError(ex, "Erro na execu√ß√£o do DataIngest_CoinGecko.");
             }
 
-            _logger.LogInformation("PrÛxima execuÁ„o em 4 horas.");
-            await Task.Delay(interval, stoppingToken);
+            _logger.LogInformation("Aguardando 6 horas para a pr√≥xima execu√ß√£o...");
+            await Task.Delay(TimeSpan.FromHours(6), stoppingToken);
         }
+    }
+
+    private async Task IngestDataAsync(CancellationToken ct)
+    {
+        var httpClient = _httpClientFactory.CreateClient("CoinGecko");
+        _logger.LogInformation("Buscando dados de mercado...");
+
+        const int delayMs = 2200; // 30 req/min m√°x
+        const int maxRetries = 3;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++)
+        {
+            try
+            {
+                var response = await httpClient.GetAsync(ApiUrl, ct);
+
+                if (response.StatusCode == HttpStatusCode.TooManyRequests)
+                {
+                    _logger.LogWarning("Limite de requisi√ß√µes atingido. Aguardando 60 segundos antes de tentar novamente...");
+                    await Task.Delay(TimeSpan.FromSeconds(60), ct);
+                    continue;
+                }
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    _logger.LogWarning("Falha ao buscar dados: {StatusCode}", response.StatusCode);
+                    return;
+                }
+
+                var coins = await response.Content.ReadFromJsonAsync<List<CoinData>>(cancellationToken: ct);
+                if (coins == null || coins.Count == 0)
+                {
+                    _logger.LogWarning("Nenhum dado retornado da API.");
+                    return;
+                }
+
+                _logger.LogInformation("{Count} moedas obtidas. Inserindo/atualizando MongoDB...", coins.Count);
+
+                foreach (var coin in coins)
+                {
+                    coin.IngestionDate = DateTime.UtcNow;
+
+                    var filter = Builders<CoinData>.Filter.Eq(c => c.CoinGeckoId, coin.CoinGeckoId);
+                    var update = Builders<CoinData>.Update
+                        .Set(c => c.Symbol, coin.Symbol)
+                        .Set(c => c.Name, coin.Name)
+                        .Set(c => c.Image, coin.Image)
+                        .Set(c => c.CurrentPrice, coin.CurrentPrice)
+                        .Set(c => c.MarketCap, coin.MarketCap)
+                        .Set(c => c.MarketCapRank, coin.MarketCapRank)
+                        .Set(c => c.TotalVolume, coin.TotalVolume)
+                        .Set(c => c.PriceChangePercentage24h, coin.PriceChangePercentage24h)
+                        .Set(c => c.LastUpdated, coin.LastUpdated)
+                        .Set(c => c.IngestionDate, coin.IngestionDate);
+
+                    await _coinCollection.UpdateOneAsync(filter, update, new UpdateOptions { IsUpsert = true }, ct);
+
+                    await Task.Delay(delayMs, ct);
+                }
+
+                _logger.LogInformation("Ingest√£o conclu√≠da com sucesso.");
+                return;
+            }
+            catch (Exception ex) when (attempt < maxRetries)
+            {
+                _logger.LogWarning(ex, "Erro na tentativa {Attempt}. Retentando em 10 segundos...", attempt);
+                await Task.Delay(TimeSpan.FromSeconds(10), ct);
+            }
+        }
+
+        _logger.LogError("Falha ap√≥s {MaxRetries} tentativas de obter dados do CoinGecko.", maxRetries);
     }
 }

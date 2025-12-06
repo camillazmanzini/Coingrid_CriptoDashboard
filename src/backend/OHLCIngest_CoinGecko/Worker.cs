@@ -1,86 +1,129 @@
-﻿using System.Text.Json;
-using System.Linq;
+﻿using System.Net;
+using System.Net.Http.Json;
+using MongoDB.Driver;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using MongoDB.Bson;
-using MongoDB.Driver;
+using DataIngest_CoinGecko.Models; 
 
-namespace OHLCIngest_CoinGecko
+namespace OHLCIngest 
 {
-    public class Worker : BackgroundService
+    public class OhlcWorker : BackgroundService 
     {
-        private readonly HttpClient _httpClient;
-        private readonly IMongoCollection<BsonDocument> _collection;
-        private readonly ILogger<Worker> _logger;
+        private readonly ILogger<OhlcWorker> _logger;
+        private readonly IHttpClientFactory _httpClientFactory;
+        private readonly IMongoCollection<CoinData> _coinCollection;
 
-        public Worker(ILogger<Worker> logger)
+        private const string OhlcUrlTemplate = "https://api.coingecko.com/api/v3/coins/{0}/ohlc?vs_currency=usd&days=1";
+
+        public OhlcWorker(
+            ILogger<OhlcWorker> logger,
+            IHttpClientFactory httpClientFactory,
+            IMongoCollection<CoinData> coinCollection)
         {
             _logger = logger;
-            _httpClient = new HttpClient();
-
-            var client = new MongoClient("mongodb+srv://giovanniShintaku:SafELvsGbcJytMYz@criptogrid.f3nni5d.mongodb.net/?retryWrites=true&w=majority");
-            var database = client.GetDatabase("CriptoGrid");
-            _collection = database.GetCollection<BsonDocument>("CoinData");
+            _httpClientFactory = httpClientFactory;
+            _coinCollection = coinCollection;
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
-            _logger.LogInformation("OHLCIngest_CoinGecko iniciado...");
+            _logger.LogInformation("OHLCIngest_CoinGecko iniciado.");
 
-            string[] coins = new[]
+            while (!stoppingToken.IsCancellationRequested)
             {
-                "bitcoin", "ethereum", "tether", "solana", "binancecoin"
-            };
-
-            foreach (var coin in coins)
-            {
-                if (stoppingToken.IsCancellationRequested) break;
                 try
                 {
-                    await ProcessCoinAsync(coin);
+                    await ProcessAllCoinsAsync(stoppingToken);
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, $"Erro ao processar {coin}");
+                    _logger.LogError(ex, "Erro na execução do OHLCIngest_CoinGecko.");
                 }
-            }
 
-            _logger.LogInformation("Finalizado ingest OHLC.");
+                _logger.LogInformation("Aguardando 24 horas para a próxima execução...");
+                await Task.Delay(TimeSpan.FromHours(24), stoppingToken);
+            }
         }
 
-        private async Task ProcessCoinAsync(string coinId)
+        private async Task ProcessAllCoinsAsync(CancellationToken ct)
         {
-            _logger.LogInformation($"Buscando OHLC para {coinId}...");
+            var httpClient = _httpClientFactory.CreateClient("CoinGecko");
 
-            string url = $"https://api.coingecko.com/api/v3/coins/{coinId}/ohlc?vs_currency=usd&days=1";
+            var coins = await _coinCollection
+                .Find(_ => true)
+                .Project(c => c.CoinGeckoId)
+                .ToListAsync(ct);
 
-            var response = await _httpClient.GetAsync(url);
-            response.EnsureSuccessStatusCode();
-
-            var json = await response.Content.ReadAsStringAsync();
-            var ohlcData = JsonSerializer.Deserialize<List<List<decimal>>>(json);
-
-            if (ohlcData == null || ohlcData.Count == 0)
+            if (coins.Count == 0)
             {
-                _logger.LogWarning($"Sem dados OHLC para {coinId}");
+                _logger.LogWarning("Nenhuma moeda encontrada no MongoDB.");
                 return;
             }
 
-            var formatted = ohlcData.Select(item => new
+            _logger.LogInformation("Processando OHLC para {Count} moedas...", coins.Count);
+
+            const int delayMs = 2200; // 30 req/min
+            const int maxRetries = 3;
+
+            foreach (var coinId in coins)
             {
-                timestamp = DateTimeOffset.FromUnixTimeMilliseconds((long)item[0]).UtcDateTime,
-                open = item[1],
-                high = item[2],
-                low = item[3],
-                close = item[4]
-            }).ToList();
+                if (ct.IsCancellationRequested) break;
 
-            var update = Builders<BsonDocument>.Update.Set("ohlc", formatted);
-            await _collection.UpdateOneAsync(
-                Builders<BsonDocument>.Filter.Eq("coin_id", coinId),
-                update);
+                for (int attempt = 1; attempt <= maxRetries; attempt++)
+                {
+                    try
+                    {
+                        string url = string.Format(OhlcUrlTemplate, coinId);
+                        var response = await httpClient.GetAsync(url, ct);
 
-            _logger.LogInformation($"OHLC atualizado para {coinId}");
+                        if (response.StatusCode == HttpStatusCode.TooManyRequests)
+                        {
+                            _logger.LogWarning("Limite de requisições atingido. Esperando 60s...");
+                            await Task.Delay(TimeSpan.FromSeconds(60), ct);
+                            continue;
+                        }
+
+                        if (!response.IsSuccessStatusCode)
+                        {
+                            _logger.LogWarning("Falha ao buscar OHLC de {CoinId}: {StatusCode}", coinId, response.StatusCode);
+                            break;
+                        }
+
+                        var ohlcData = await response.Content.ReadFromJsonAsync<List<List<decimal>>>(cancellationToken: ct);
+                        if (ohlcData == null || ohlcData.Count == 0)
+                        {
+                            _logger.LogWarning("Sem dados OHLC para {CoinId}.", coinId);
+                            break;
+                        }
+
+                        var formatted = ohlcData.Select(item => new OhlcData
+                        {
+                            Timestamp = DateTimeOffset.FromUnixTimeMilliseconds((long)item[0]).UtcDateTime,
+                            Open = item[1],
+                            High = item[2],
+                            Low = item[3],
+                            Close = item[4]
+                        }).ToList();
+
+                        var filter = Builders<CoinData>.Filter.Eq(c => c.CoinGeckoId, coinId);
+                        var update = Builders<CoinData>.Update.Set(c => c.Ohlc, formatted);
+
+                        await _coinCollection.UpdateOneAsync(filter, update, new UpdateOptions { IsUpsert = false }, ct);
+
+                        _logger.LogInformation("OHLC atualizado para {CoinId}.", coinId);
+
+                        await Task.Delay(delayMs, ct);
+                        break; 
+                    }
+                    catch (Exception ex) when (attempt < maxRetries)
+                    {
+                        _logger.LogWarning(ex, "Erro ao buscar OHLC para {CoinId} (tentativa {Attempt})", coinId, attempt);
+                        await Task.Delay(TimeSpan.FromSeconds(10), ct);
+                    }
+                }
+            }
+
+            _logger.LogInformation("Ingestão OHLC concluída com sucesso.");
         }
     }
 }
