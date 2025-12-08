@@ -25,18 +25,54 @@ Foram os principais responsáveis pela implementação final do projeto, atuando
 - Integração entre camadas  
 - Organização geral do repositório  
 
-O trio manteve a consistência e a qualidade do desenvolvimento até a entrega final.
+O trio manteve a consistência e a qualid## 4. Registro de Contribuições
+
+### Camilla
+- Deploy da API REST
+- Workers de população do MongoDB
+- Template padrão de UI
+- PublicDataService e Controller da API pública (CoinGecko)
+- Testes unitários e de interface de dados públicos
+- Front e back do filtro de data e buscador de moedas
+- Implementação do header no frontend
+- Vídeos das etapas 4 e 5
+- Envios das etapas
+- Documentação das etapas 1 a 5
+- Classes / Models do backend
+- Estrutura do frontend
 
 ---
 
-### **Bruno e Junio**
-Contribuíram nas etapas iniciais (1 e 2) com commits de documentação e tentativas de PR (infelizmente com conflitos).  
-A partir da etapa 3, não houve continuidade da participação.
+### Giovanni
+- API REST
+- Estrutura do backend
+- Padronização de UI
+- Documentações das etapas 1 a 5
+- Testes unitários e de interface de dados públicos
+- Estrutura do frontend
+- Front e back da ordenação de moedas
+- Tabelas de relevância e tendência
+- Configurações e collections do MongoDB
+- Área logada com moedas favoritas (Perfil)
+- Classes / Models do backend
 
 ---
 
-### **Guilherme**
-Não participou efetivamente desde o início e não contribuiu para nenhuma das etapas de implementação.
+### André
+- Deploy do frontend
+- Login
+- Documentação das etapas 1 e 2
+
+---
+
+### Bruno
+- Vídeo das etapas 1 a 3
+- Documentação das etapas 1 e 2
+
+---
+
+### Junio
+- Documentação das etapas 1 e 2
 
 ---
 
