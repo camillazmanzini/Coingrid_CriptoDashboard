@@ -21,7 +21,8 @@ Leonardo Vilela Cardoso
 
 ## Instruções de utilização
 
-Assim que a primeira versão do sistema estiver disponível, deverá complementar com as instruções de utilização. Descreva como instalar eventuais dependências e como executar a aplicação.
+<a href="https://coin-grid-smoky.vercel.app/"> Deploy Frontend </a>
+<a href="http://camillamanzini-001-site1.ktempurl.com/swagger/index.html"> Deploy Backend </a>
 
 # Documentação
 
@@ -38,7 +39,7 @@ Assim que a primeira versão do sistema estiver disponível, deverá complementa
 <li><a href="docs/10-Registro de Testes de Sistema.md"> Registro de Testes de Sistema</a></li>
 <li><a href="docs/11-Registro de Contribuição.md"> Registro de Contribuição</a></li>
 <li><a href="docs/12-Apresentação do Projeto.md"> Apresentação do Projeto</a></li>
-<li><a href="docs/13-Referências.md"> Referências</a></li>
+<li><a href="docs/13-Considerações Finais.md"> Considerações Finais</a></li>
 </ol>
 
 # Código
@@ -48,3 +49,4 @@ Assim que a primeira versão do sistema estiver disponível, deverá complementa
 # Apresentação
 
 <li><a href="presentation/README.md"> Apresentação da solução</a></li>
+
