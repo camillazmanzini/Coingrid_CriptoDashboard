@@ -1,4 +1,4 @@
-## Videos de acompanhamento/apresetnação das etapas
+## Vídeos de acompanhamento/apresentação das etapas
 
 # Vídeo Etapa 1
 Apresentação das atribuições de cada membro da equipe na etapa 1:

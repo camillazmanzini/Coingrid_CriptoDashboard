@@ -6,6 +6,7 @@ import type { CoinData } from "@/types/coin";
 import logo from "@assets/logo.svg";
 import "../styles/global.css";
 import "../styles/Header.css";
+import { useAuth } from "@/context/AuthContext";
 
 export default function Header() {
   const navigate = useNavigate();
@@ -15,6 +16,7 @@ export default function Header() {
   const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const { isAuthenticated } = useAuth();
 
   useEffect(() => {
     const fetchCoins = async () => {
@@ -149,7 +151,15 @@ export default function Header() {
           )}
         </div>
 
-        <Link to="/perfil" className="nav-btn">
+        <Link to="/perfil"
+              className="nav-btn"
+              onClick={(e) => {
+                  if (!isAuthenticated) {
+                     e.preventDefault();
+                      window.location.href = "/login";
+                      }
+                  }}
+        >
           <User size={22} />
           <span>Perfil</span>
         </Link>

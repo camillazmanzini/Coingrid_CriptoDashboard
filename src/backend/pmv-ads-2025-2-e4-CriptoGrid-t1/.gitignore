@@ -96,3 +96,7 @@ src/web/out/
 src/web/build/
 src/web/.env
 src/web/.env.*
+
+AssemblyInfo.cs
+**/AssemblyInfo.cs
+*.AssemblyInfo.cs
